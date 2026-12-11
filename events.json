@@ -1,0 +1,412 @@
+{
+  "updated": "2026-12-12T00:11+02:00",
+  "count": 21,
+  "events": [
+    {
+      "club": "D3",
+      "title": "APRES-SKI",
+      "start": "2026-12-12T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/apres-ski-4/",
+      "source": "d-3.ee",
+      "price": 10,
+      "tiers": [
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 6,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 10,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 15,
+          "out": false
+        }
+      ],
+      "id": "dda268ee0cf9"
+    },
+    {
+      "club": "Club Studio",
+      "title": "Studio 15th Birthday vol 2",
+      "start": "2026-12-12T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/studio-15th-birthday-vol-2-at-studio-12-12/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "dc9ec4ef8e43"
+    },
+    {
+      "club": "D3",
+      "title": "rämmar jõulud",
+      "start": "2026-12-18T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/rammar-joulud/",
+      "source": "d-3.ee",
+      "price": 10,
+      "tiers": [
+        {
+          "l": "Pilet",
+          "p": 10,
+          "out": false
+        }
+      ],
+      "id": "3dc7e04cfc35"
+    },
+    {
+      "club": "Club Studio",
+      "title": "Sidequest",
+      "start": "2026-12-18T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/sidequest-at-studio-18-12/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "46263143f738"
+    },
+    {
+      "club": "Helitehas",
+      "title": "Týr · Twilight Force · Dragonland",
+      "start": "2026-12-19T18:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/2075150636748018",
+      "source": "helitehas.ee",
+      "id": "6001f028bc7a"
+    },
+    {
+      "club": "D3",
+      "title": "MAUSTETYTÖT (FI)",
+      "start": "2026-12-19T20:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/maustetytot-fi/",
+      "source": "d-3.ee",
+      "price": null,
+      "tiers": [],
+      "id": "ce58ae6f139e"
+    },
+    {
+      "club": "D3",
+      "title": "Selecta: Mozey (UK) @Tallinn",
+      "start": "2026-12-19T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/selecta-mozey-uk/",
+      "source": "d-3.ee",
+      "price": 20,
+      "tiers": [
+        {
+          "l": "Early Bird",
+          "p": 15,
+          "out": true
+        },
+        {
+          "l": "Regular Bird",
+          "p": 20,
+          "out": false
+        },
+        {
+          "l": "Late Bird",
+          "p": 30,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "0599bc964b5e"
+    },
+    {
+      "club": "Club Studio",
+      "title": "SPLASH! 4TH B-DAY",
+      "start": "2026-12-19T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/splash-4th-b-day-at-studio-19-12/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "a99d8e4714b4"
+    },
+    {
+      "club": "Club Studio",
+      "title": "anna uut",
+      "start": "2026-12-31T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/anna-uut-at-studio-31-12/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "Eelmüük (limiteeritud koguses)",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 17,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 22,
+          "out": false
+        },
+        {
+          "l": "#Fasttrack",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "ebb67f9c32e9"
+    },
+    {
+      "club": "D3",
+      "title": "FRAT NYE",
+      "start": "2026-12-31T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/frat-nye-2/",
+      "source": "d-3.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "Early Bird",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "7f3790e82877"
+    },
+    {
+      "club": "D3",
+      "title": "35maffia albumi esikas",
+      "start": "2027-01-08T17:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/35maffia-albumi-esikas/",
+      "source": "d-3.ee",
+      "price": 8,
+      "tiers": [
+        {
+          "l": "Super Early Bird",
+          "p": 8,
+          "out": false
+        },
+        {
+          "l": "Toetaja pilet",
+          "p": 25,
+          "out": false
+        },
+        {
+          "l": "Merch + Pilet",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "3d8f9ab64230"
+    },
+    {
+      "club": "D3",
+      "title": "PULSE",
+      "start": "2027-01-08T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/pulse/",
+      "source": "d-3.ee",
+      "price": 8,
+      "tiers": [
+        {
+          "l": "Early Bird",
+          "p": 8,
+          "out": false
+        }
+      ],
+      "id": "94070c628f43"
+    },
+    {
+      "club": "D3",
+      "title": "Lexsoul Dancemachine Live!",
+      "start": "2027-01-09T20:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/lexsoul-dancemachine-live/",
+      "source": "d-3.ee",
+      "price": null,
+      "tiers": [],
+      "id": "139d739c7914"
+    },
+    {
+      "club": "D3",
+      "title": "Raul Ojamaa debüütalbumi “Again and Again and Again” esitluskontsert",
+      "start": "2027-01-16T19:30+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/raul-ojamaa-debuutalbumi-again-and-again-and-again-esitluskontsert/",
+      "source": "d-3.ee",
+      "price": null,
+      "tiers": [],
+      "id": "5673adf72fc5"
+    },
+    {
+      "club": "D3",
+      "title": "NOËP INVITES",
+      "start": "2027-01-16T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/noep-invites/",
+      "source": "d-3.ee",
+      "price": 25,
+      "tiers": [
+        {
+          "l": "Priority",
+          "p": 25,
+          "out": false
+        }
+      ],
+      "id": "c486e4fe95a1"
+    },
+    {
+      "club": "Helitehas",
+      "title": "The Rasmus",
+      "start": "2027-01-28T19:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/974924465336121",
+      "source": "helitehas.ee",
+      "id": "4232349c400e"
+    },
+    {
+      "club": "Helitehas",
+      "title": "Catch Your Breath",
+      "start": "2027-02-14T18:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/3465968150219801",
+      "source": "helitehas.ee",
+      "id": "5621b928ec12"
+    },
+    {
+      "club": "Helitehas",
+      "title": "Whitechapel · Sylosis · 200 Stab Wounds",
+      "start": "2027-02-28T19:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/1876921630365046",
+      "source": "helitehas.ee",
+      "id": "dfca7039ba96"
+    },
+    {
+      "club": "Helitehas",
+      "title": "H-Blockx",
+      "start": "2027-03-11T19:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/2233303960781263",
+      "source": "helitehas.ee",
+      "id": "cc9dbf53bbcb"
+    },
+    {
+      "club": "Helitehas",
+      "title": "Roxette UK",
+      "start": "2027-03-12T20:00+02:00",
+      "location": "",
+      "url": "https://www.facebook.com/events/1571142424643250",
+      "source": "helitehas.ee",
+      "id": "2db2b68ceb37"
+    },
+    {
+      "club": "D3",
+      "title": "Hybrid Minds EU Tour (UK)",
+      "start": "2027-03-12T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/hybrid-minds-eu-tour-uk/",
+      "source": "d-3.ee",
+      "price": 20,
+      "tiers": [
+        {
+          "l": "Super Early",
+          "p": 12,
+          "out": true
+        },
+        {
+          "l": "Early Bird",
+          "p": 15,
+          "out": true
+        },
+        {
+          "l": "Regular Bird",
+          "p": 20,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "4eb605971d0a"
+    }
+  ]
+}

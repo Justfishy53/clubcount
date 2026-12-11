@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0B12">
+<meta name="robots" content="noindex">
+<title>Clubcount · Uks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Ukse leht: ühe koha õhtu otse kaamerast (Supabase venue_live + venue_history), õhtu statistika ja käsitsi kontroll-loendus.
+   Sama blacklight teema kui index.html. */
+:root{
+  --bg:#0E0B12; --bg2:#150F1B; --card:#1B1523; --raise:#241C2E; --line:rgba(244,240,248,0.12); --dim:rgba(244,240,248,0.1);
+  --fg:#F4F0F8; --mut:#A79DB6; --ink:#14101B; --ac:#B79CFF;
+  --ok:#3DDC97; --mid:#FFC14D; --bad:#FF5C72; --off:#6E6680;
+  --f-disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(183,156,255,.13),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(61,220,151,.06),transparent 60%);background-attachment:fixed;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ac)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.disp{font-family:var(--f-disp);font-weight:800;text-transform:uppercase;line-height:.9}
+.mono{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase}
+.tab{font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor;opacity:1}70%{box-shadow:0 0 0 7px transparent;opacity:.7}100%{box-shadow:0 0 0 0 transparent;opacity:1}}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(1)}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.pulse{animation:pulse 2s ease-out infinite}
+.st-calm{--st:var(--ok)} .st-busy{--st:var(--mid)} .st-full{--st:var(--bad)} .st-none{--st:var(--off)}
+.wrap{max-width:1180px;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg)}
+.mark{position:relative;display:flex;gap:4px;align-items:center;height:22px;width:28px}
+.mark i{display:block;width:3px;height:22px;border-radius:2px;background:var(--ac)}
+.mark b{position:absolute;left:-3px;top:9px;width:34px;height:3px;border-radius:2px;background:var(--fg);transform:rotate(-24deg)}
+.logo .disp{font-size:27px;letter-spacing:.02em}
+.logo .sub{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);border-radius:999px;padding:3px 9px}
+.chip-live{display:flex;align-items:center;gap:8px;color:var(--mut);padding:6px 11px;border:1px solid var(--line);border-radius:999px}
+.chip-live .dot{color:var(--ok)}
+.chip-live.bad .dot{color:var(--bad)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.span2{grid-column:1/-1}}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h2{margin:0;font-family:var(--f-disp);font-weight:800;text-transform:uppercase;font-size:26px;line-height:.95}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select.venue{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:var(--f-disp);font-weight:800;font-size:22px;text-transform:uppercase;max-width:100%}
+/* hero */
+.hero{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--st) 45%,var(--line))}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--st) 22%,transparent),transparent);pointer-events:none}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative}
+.big .disp{font-size:clamp(110px,24vw,190px);font-weight:900;line-height:.78;color:var(--st);transition:color .3s}
+.big .disp.bump{animation:bump .5s ease}
+.big .lbl{display:flex;flex-direction:column;gap:2px}
+.big .lbl b{font-size:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--st);color:var(--st)}
+.bar{height:10px;border-radius:99px;background:var(--dim);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--st);border-radius:99px;transition:width .5s}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mid);opacity:.7}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.box{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.box .mono{color:var(--mut);font-size:10.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box .disp{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:3px}
+.box .s{font-size:12.5px;color:var(--mut);margin-top:2px}
+.cam{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;font-size:14px;position:relative}
+.cam.ok{background:color-mix(in srgb,var(--ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.cam.ok .dot{color:var(--ok)}
+.cam.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid color-mix(in srgb,var(--bad) 50%,transparent)}
+.cam.bad .dot{color:var(--bad)}
+.cam.warn{background:color-mix(in srgb,var(--mid) 10%,transparent);border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
+.cam.warn .dot{color:var(--mid)}
+/* stats grid */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kpi{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kpi .mono{color:var(--mut);font-size:10px}
+.kpi .v{font-family:var(--f-disp);font-weight:800;font-size:28px;line-height:.95;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.kpi .v small{font-size:16px;color:var(--mut)}
+.kpi .s{font-size:12.5px;color:var(--mut);line-height:1.35}
+.kpi.ac .v{color:var(--ac)} .kpi.good .v{color:var(--ok)} .kpi.warn .v{color:var(--mid)} .kpi.bad .v{color:var(--bad)}
+.grp{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:6px 0 -2px}
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:10px;fill:var(--mut);letter-spacing:.06em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{padding:22px 14px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px;font-size:14.5px}
+/* manual check counter */
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad{border:0;border-radius:20px;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.pad:active{transform:scale(.97)}
+.pad .disp{font-size:62px;line-height:.8}
+.pad .mono{font-size:12px}
+.pad-in{background:var(--ac);color:var(--ink)}
+.pad-out{background:var(--raise);color:var(--fg);border:1px solid var(--line)}
+.notes{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:999px;background:transparent;color:var(--fg);border:1px solid rgba(244,240,248,0.24);white-space:nowrap}
+.chip:active{background:var(--fg);color:var(--ink)}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:600;background:var(--ac);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-line{background:transparent;color:var(--fg);border:1px solid rgba(244,240,248,0.3)}
+.btn-danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;display:inline-flex;gap:7px;align-items:center;color:var(--fg);text-decoration:none}
+.ghost:disabled{opacity:.4;cursor:default}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:300px;overflow:auto}
+.log li{display:grid;grid-template-columns:5.2em 1fr auto;gap:10px;padding:7px 2px;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.log li:first-child{border-top:0}
+.log .t{font-family:var(--f-mono);font-size:11.5px;color:var(--mut)}
+.tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)} .tag.mid{color:var(--mid)} .tag.mut{color:var(--mut)}
+.help{margin:0;padding-left:18px;font-size:14px;color:var(--mut);line-height:1.6}
+.help b{color:var(--fg)}
+.foot{margin-top:18px;color:var(--mut);font-size:13px;line-height:1.55;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:2000;
+  background:var(--fg);color:var(--ink);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./" title="Tagasi äppi"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span class="disp">Clubcount</span><span class="sub">Uks</span></a>
+    <span class="chip-live mono" id="live"><span class="dot pulse"></span><span id="clock">--:--</span></span>
+  </header>
+
+  <div class="grid">
+    <!-- HETKESEIS -->
+    <section class="card hero st-none" id="hero" aria-live="polite">
+      <div class="row" style="position:relative">
+        <div style="min-width:0">
+          <label class="mono mut" for="venue" style="display:block">Koht</label>
+          <select class="venue" id="venue"></select>
+        </div>
+        <span class="pill mono" id="pill"><span class="dot"></span><span>Ootan</span></span>
+      </div>
+      <div class="big"><span class="disp tab" id="occ">–</span><span class="lbl"><b>inimest sees</b><span class="mut tab" id="capTxt"></span></span></div>
+      <div class="bar"><i id="bar" style="width:0"></i><u style="left:85%" title="85% mahust"></u></div>
+      <div class="trio">
+        <div class="box"><span class="mono">Sisse kokku</span><div class="disp" id="inT">–</div></div>
+        <div class="box"><span class="mono">Välja kokku</span><div class="disp" id="outT">–</div></div>
+        <div class="box"><span class="mono">Õhtu tipp</span><div class="disp" id="peak">–</div><div class="s" id="peakAt"></div></div>
+      </div>
+      <div class="cam" id="cam"><span class="dot"></span><span id="camTxt">Ühendan pilvega…</span></div>
+    </section>
+
+    <!-- KONTROLL-LOENDUS -->
+    <section class="card" id="check">
+      <div class="card-h"><h2>Kontroll-loendus</h2><span class="mono mut" id="chkState">Pole alustatud</span></div>
+      <p class="mut" style="margin:0;font-size:14.5px">Seisa ukse juures ja vajuta iga siseneja ja väljuja kohta. Leht võrdleb sinu vajutusi kaamera loendustega (±10 s) ja näitab, kui täpne kaamera on.</p>
+      <div class="pads">
+        <button class="pad pad-out" id="mOut" aria-label="Üks inimene läks välja"><span class="disp">−</span><span class="mono">Välja</span></button>
+        <button class="pad pad-in" id="mIn" aria-label="Üks inimene tuli sisse"><span class="disp">+</span><span class="mono">Sisse</span></button>
+      </div>
+      <div class="cmp">
+        <div class="box"><span class="mono">Sina</span><div class="disp tab" id="mCount">0 / 0</div><div class="s">sisse / välja</div></div>
+        <div class="box"><span class="mono">Kaamera</span><div class="disp tab" id="cCount">0 / 0</div><div class="s">samal ajal</div></div>
+        <div class="box"><span class="mono">Täpsus</span><div class="disp tab" id="acc">–</div><div class="s" id="accS"></div></div>
+      </div>
+      <div>
+        <div class="mono mut" style="margin-bottom:6px">Kiirmärkus (mis juhtus ukse juures)</div>
+        <div class="notes" id="notes">
+          <button class="chip" data-note="Grupp korraga">Grupp korraga</button>
+          <button class="chip" data-note="Seisis joonel">Seisis joonel</button>
+          <button class="chip" data-note="Tuli ja läks kohe tagasi">Kohe tagasi</button>
+          <button class="chip" data-note="Personal / mitte külaline">Personal</button>
+          <button class="chip" data-note="Pime / valgus muutus">Pime / valgus</button>
+          <button class="chip" data-note="Kaamera nihkus">Kaamera nihkus</button>
+          <button class="chip" data-note="__oma">✎ Oma märkus</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="ghost" id="mUndo" disabled>↶ Võta tagasi</button>
+        <span class="row" style="gap:8px"><button class="ghost" id="mStart">Alusta uut võrdlust</button></span>
+      </div>
+      <ul class="log" id="mLog"></ul>
+    </section>
+
+    <!-- ÕHTU STATISTIKA -->
+    <section class="card span2">
+      <div class="card-h"><h2>Õhtu statistika</h2><span class="mono mut" id="statsAt"></span></div>
+      <div id="kpis"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>Rahvas sees</h2><span class="mono mut">kogu õhtu</span></div>
+      <div id="chOcc"></div>
+    </section>
+    <section class="card">
+      <div class="card-h"><h2>Sisse ja välja</h2><span class="mono mut">15 min kaupa</span></div>
+      <div id="chFlow"></div>
+      <div class="legend"><span><i style="background:var(--ac)"></i>Sisse</span><span><i style="background:rgba(244,240,248,.35)"></i>Välja</span></div>
+    </section>
+
+    <section class="card span2">
+      <div class="card-h"><h2>Kaamera tervis</h2><span class="mono mut">diagnostika pilvest</span></div>
+      <div id="health"></div>
+    </section>
+
+    <section class="card span2">
+      <div class="card-h"><h2>Proovitesti kava</h2><span class="mono mut">homme õhtul</span></div>
+      <ol class="help">
+        <li><b>Enne algust:</b> vaata, et ülal on „Kaamera elus“ ja kiirus vähemalt 10 kaadrit sekundis. Clubcounti aknas on joon kahe mati vahel, vasakul „← SISSE“.</li>
+        <li><b>Nulli õhtu:</b> vajuta Clubcounti aknas klahvi <b>R</b>. Siis algab uus õhtu ja kogu statistika on ainult tänasest.</li>
+        <li><b>Kontroll-loendus:</b> vähemalt 20–30 minutit järjest, kõige parem rahvarohkel ajal. Vajuta iga siseneja ja väljuja kohta. Märgi kiirmärkusega, kui midagi erilist juhtus.</li>
+        <li><b>Eri olukorrad:</b> üks inimene, kaks kõrvuti, grupp, keegi seisab uksel, hämar valgus, väljuja ja siseneja korraga.</li>
+        <li><b>Pärast:</b> vajuta „Laadi alla CSV“. Fail sisaldab kaamera ajalugu, sinu vajutusi ja märkusi. Clubcounti arvutis on lisaks iga loenduse pildiseeria kaustas <span class="mono">clubcount_pildid</span>.</li>
+      </ol>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="csv">Laadi alla CSV</button>
+        <a class="btn btn-line" href="./">← Tagasi äppi</a>
+        <a class="btn btn-line" href="./#uks">Käsitsi loendur</a>
+      </div>
+    </section>
+  </div>
+  <p class="foot">Number tuleb ukse kaamerast: Clubcount loeb arvutis, kes ületab pildil joone, ja saadab pilve ainult arvud. Videot ei salvestata ega saadeta kuhugi ja nägusid ei tuvastata. Kontroll-loendus jääb ainult sellesse seadmesse.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="venues.js"></script>
+<script>
+(function(){
+const CLOUD={url:'https://ulwaucpgajoevczamgmi.supabase.co',key:'sb_publishable_YQ6Yyn2uiPG275Gt3dJzvQ_zHy0g5xT'};
+const H={apikey:CLOUD.key,Authorization:'Bearer '+CLOUD.key};
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const hms=t=>{const d=new Date(t);return hm(t)+':'+pad2(d.getSeconds())};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dur=ms=>{if(!(ms>0))return '0 min';const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+pad2(m%60)+' min'};
+const pct=x=>Math.round(x*100)+'%';
+const NAMES={'piloot':'Pilootprojekt'};
+(window.CC_VENUES||[]).forEach(v=>NAMES[v.id]=v.name);
+const params=new URLSearchParams(location.search);
+let VENUE=params.get('koht')||localStorage.getItem('cc.uks.venue')||'piloot';
+const LIVE_OK=150e3, GAP=6.5*60e3, MATCH=10e3;
+let live=null,hist=[],histVenue=null,histStart=null,lastFetchOk=0,rows=[];
+
+/* ---------- cloud ---------- */
+async function get(path){
+  const r=await fetch(CLOUD.url+'/rest/v1/'+path,{headers:H,cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+async function fetchLive(){
+  try{
+    rows=await get('venue_live?select=*');lastFetchOk=Date.now();
+    live=rows.find(r=>r.venue_id===VENUE)||null;
+    renderVenues();
+    const start=live&&live.started_at?Date.parse(live.started_at):null;
+    if(histVenue!==VENUE||histStart!==start){hist=[];histVenue=VENUE;histStart=start}
+    await fetchHist();
+  }catch(e){}
+  renderAll();
+}
+async function fetchHist(){
+  // the whole night since started_at (or the last 14 h), then only the new rows
+  const since=hist.length?hist[hist.length-1].at:new Date(histStart?histStart-60e3:Date.now()-14*3600e3).toISOString();
+  let out=[],from=since;
+  for(let k=0;k<20;k++){
+    const part=await get(`venue_history?venue_id=eq.${encodeURIComponent(VENUE)}&at=gt.${encodeURIComponent(from)}&select=at,active,occ,in_total,out_total,peak,started_at,stats&order=at.asc&limit=1000`);
+    out=out.concat(part);if(part.length<1000)break;from=part[part.length-1].at;
+  }
+  for(const r of out){r.t=Date.parse(r.at);hist.push(r)}
+}
+function renderVenues(){
+  const ids=[...new Set([VENUE].concat(rows.filter(r=>r.active).map(r=>r.venue_id)))];
+  const sel=$('venue'),cur=ids.map(id=>`<option value="${esc(id)}"${id===VENUE?' selected':''}>${esc(NAMES[id]||id)}</option>`).join('');
+  if(sel.dataset.k!==ids.join()){sel.innerHTML=cur;sel.dataset.k=ids.join()}
+}
+$('venue').addEventListener('change',e=>{VENUE=e.target.value;localStorage.setItem('cc.uks.venue',VENUE);M=loadM();live=null;fetchLive()});
+
+/* ---------- statistics from the night's history ---------- */
+function analyse(){
+  const now=Date.now(),start=histStart||(hist[0]&&hist[0].t)||now;
+  const H=hist.filter(r=>r.t>=start-60e3);
+  const ins=[],outs=[];             // [t, n] camera count events
+  let prev=null;
+  for(const r of H){
+    if(prev&&r.in_total>=prev.in_total&&r.out_total>=prev.out_total){
+      if(r.in_total>prev.in_total)ins.push([r.t,r.in_total-prev.in_total]);
+      if(r.out_total>prev.out_total)outs.push([r.t,r.out_total-prev.out_total]);
+    }
+    prev=r;
+  }
+  const L=live,end=now;
+  const occNow=L?L.occ:(prev?prev.occ:0),inT=L?L.in_total:(prev?prev.in_total:0),outT=L?L.out_total:(prev?prev.out_total:0);
+  const cap=(L&&L.cap)||200;
+  // time-weighted occupancy, peak time, time above 85%
+  let area=0,above=0,peak=0,peakT=null;
+  for(let i=0;i<H.length;i++){
+    const t0=Math.max(H[i].t,start),t1=i+1<H.length?H[i+1].t:end;if(t1<=t0)continue;
+    area+=H[i].occ*(t1-t0);if(H[i].occ>=0.85*cap)above+=t1-t0;
+    if(H[i].occ>peak){peak=H[i].occ;peakT=H[i].t}
+  }
+  const span=Math.max(1,end-start),avgOcc=area/span;
+  const hours=span/3600e3,rate=inT/Math.max(hours,1/60);
+  const recent=ins.filter(([t])=>t>now-10*60e3).reduce((a,[,n])=>a+n,0);
+  const recentOut=outs.filter(([t])=>t>now-30*60e3).reduce((a,[,n])=>a+n,0);
+  const recentIn30=ins.filter(([t])=>t>now-30*60e3).reduce((a,[,n])=>a+n,0);
+  // busiest 15 minutes (sliding window over count events)
+  let best=0,bestT=null,j=0,sum=0;
+  for(let i=0;i<ins.length;i++){sum+=ins[i][1];while(ins[i][0]-ins[j][0]>15*60e3){sum-=ins[j][1];j++}if(sum>best){best=sum;bestT=ins[j][0]}}
+  // longest quiet stretch between entries
+  let quiet=0,quietT=null;
+  for(let i=1;i<ins.length;i++){const g=ins[i][0]-ins[i-1][0];if(g>quiet){quiet=g;quietT=ins[i-1][0]}}
+  // camera outages: no row for longer than GAP (the camera writes at least every 5 min)
+  const gaps=[];
+  for(let i=1;i<H.length;i++){const g=H[i].t-H[i-1].t;if(g>GAP)gaps.push([H[i-1].t,H[i].t])}
+  const lastT=L?Date.parse(L.updated_at):(prev?prev.t:0);
+  if(L&&L.active&&now-lastT>GAP)gaps.push([lastT,now]);
+  const down=gaps.reduce((a,[x,y])=>a+(y-x),0);
+  // diagnostics (stats resets with every program start: take the last value of each run)
+  const runs={};let fpsS=0,fpsN=0,dark=0,dn=0;
+  for(const r of H){const s=r.stats;if(!s)continue;const k=s.kaivitus||'?';runs[k]=s;if(s.fps>0){fpsS+=s.fps;fpsN++}dn++;if(s.hamar)dark++}
+  const R=Object.values(runs),add=k=>R.reduce((a,s)=>a+(+s[k]||0),0);
+  const aiN=add('ai_in')+add('ai_out'),motN=add('mot_in')+add('mot_out');
+  const stay=inT>=3&&rate>0?avgOcc/rate*60:null;     // Little: average stay in minutes
+  const net30=(recentIn30-recentOut)/30;              // people per minute
+  const toFull=net30>0.05&&occNow<cap?(cap-occNow)/net30:null;
+  return {start,now,H,ins,outs,occNow,inT,outT,cap,avgOcc,peak:Math.max(peak,L?L.peak:0),peakT,above,span,rate,recent,
+    best,bestT,quiet,quietT,gaps,down,runs:R,restarts:Math.max(0,R.length-1),fps:fpsN?fpsS/fpsN:null,dark:dn?dark/dn:null,
+    aiN,motN,topelt:add('topelt'),stay,toFull,lastStats:L&&L.stats,lastT};
+}
+
+/* ---------- render ---------- */
+function statusOf(p){if(p<0.45)return['calm','Rahulik'];if(p<0.85)return['busy','Elav'];return['full','Täis']}
+let lastOcc=null;
+function renderHero(A){
+  const L=live,fresh=L&&Date.now()-Date.parse(L.updated_at)<LIVE_OK&&L.active;
+  const p=A.occNow/A.cap,[k,lab]=L?statusOf(p):['none','Pole andmeid'];
+  $('hero').className='card hero st-'+(fresh?k:'none');
+  $('pill').innerHTML=`<span class="dot${fresh?' pulse':''}"></span><span>${fresh?lab:L?'Vaikib':'Pole andmeid'}</span>`;
+  const o=$('occ');o.textContent=L?A.occNow:'–';
+  if(lastOcc!==null&&L&&A.occNow!==lastOcc){o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}
+  lastOcc=L?A.occNow:null;
+  $('capTxt').textContent=L?`mahutavus ${A.cap} · ${pct(Math.min(1,p))} täis`:'';
+  $('bar').style.width=Math.min(100,p*100)+'%';
+  $('inT').textContent=L?A.inT:'–';$('outT').textContent=L?A.outT:'–';$('peak').textContent=L?A.peak:'–';
+  $('peakAt').textContent=A.peakT?'kell '+hm(A.peakT):'';
+  const cam=$('cam'),age=L?Date.now()-Date.parse(L.updated_at):null,s=L&&L.stats;
+  if(!L){cam.className='cam warn';$('camTxt').innerHTML=lastFetchOk?`Kohal <b>${esc(NAMES[VENUE]||VENUE)}</b> pole veel ühtegi loendust. Käivita Clubcount arvutis.`:'Pilvega ei saa ühendust. Kontrolli internetti.'}
+  else if(!L.active){cam.className='cam warn';$('camTxt').innerHTML=`Loendur on välja lülitatud (viimati ${hm(Date.parse(L.updated_at))}).`}
+  else if(age>LIVE_OK){cam.className='cam bad';$('camTxt').innerHTML=`<b>Kaamera vaikib ${dur(age)}.</b> Kontrolli, et Clubcount töötab ja arvuti on samas WiFis.`}
+  else{cam.className='cam ok';$('camTxt').innerHTML=`<b>Kaamera elus</b> · uuendatud ${Math.max(0,Math.round(age/1000))} s tagasi${s&&s.fps?` · ${s.fps} kaadrit/s`:''}${s&&s.pildil?` · pildil ${s.pildil}`:''}${s&&s.hamar?' · hämar':''}`}
+  $('live').className='chip-live mono'+(fresh?'':' bad');
+}
+function kpi(label,v,sub,cls){return `<div class="kpi ${cls||''}"><span class="mono">${label}</span><span class="v">${v}</span>${sub?`<span class="s">${sub}</span>`:''}</div>`}
+function renderKpis(A){
+  if(!live&&!A.H.length){$('kpis').innerHTML='<div class="empty">Statistika ilmub siia, kui kaamera on esimese loenduse saatnud.</div>';return}
+  const up=A.span-A.down;
+  $('statsAt').textContent='õhtu algas '+hm(A.start)+' · '+dur(A.span);
+  $('kpis').innerHTML=`
+  <div class="grp">Rahvas</div>
+  <div class="kpis">
+    ${kpi('Praegu sees',A.occNow,`${pct(Math.min(1,A.occNow/A.cap))} mahust`,'ac')}
+    ${kpi('Keskmiselt sees',A.avgOcc.toFixed(1),'ajaga kaalutud keskmine')}
+    ${kpi('Tipp',A.peak,A.peakT?'kell '+hm(A.peakT):'')}
+    ${kpi('Üle 85% mahust',dur(A.above),A.above?'täis lähedal':'pole olnud',A.above?'warn':'')}
+    ${kpi('Keskmine viibimine',A.stay!==null?Math.round(A.stay)+'<small> min</small>':'–',A.stay!==null?'keskmine sees ÷ sisenemiste tempo':'vaja vähemalt 3 sisenejat')}
+    ${kpi('Täis kell',A.toFull!==null?hm(Date.now()+A.toFull*60e3):'–',A.toFull!==null?'kui viimase 30 min tempo jätkub':'praegu ei täitu')}
+  </div>
+  <div class="grp">Liikumine</div>
+  <div class="kpis">
+    ${kpi('Sisse kokku',A.inT,'',)}
+    ${kpi('Välja kokku',A.outT,A.inT?pct(A.outT/A.inT)+' sisenenutest':'')}
+    ${kpi('Sisenemisi tunnis',A.rate.toFixed(1),'õhtu keskmine')}
+    ${kpi('Viimased 10 min',A.recent,'sisenejat',A.recent?'good':'')}
+    ${kpi('Kiireim 15 min',A.best,A.bestT?'algas '+hm(A.bestT):'')}
+    ${kpi('Pikim vaikus',A.quiet?dur(A.quiet):'–',A.quietT?'pärast '+hm(A.quietT):'kahe siseneja vahel')}
+  </div>
+  <div class="grp">Loendus ja kaamera</div>
+  <div class="kpis">
+    ${kpi('Kaamera töötas',pct(Math.max(0,up)/A.span),A.gaps.length?A.gaps.length+' katkestust, kokku '+dur(A.down):'katkestusi pole',A.gaps.length?'warn':'good')}
+    ${kpi('Taaskäivitusi',A.restarts,A.restarts?'Clubcount käivitus uuesti':'programm töötas järjest',A.restarts?'warn':'')}
+    ${kpi('Keskmine kiirus',A.fps?A.fps.toFixed(1)+'<small> fps</small>':'–',A.fps?(A.fps>=10?'piisav':'aeglane, võib vahele jätta'):'diagnostika puudub',A.fps?(A.fps>=10?'good':'warn'):'')}
+    ${kpi('Hämar pilt',A.dark!==null?pct(A.dark):'–','ajast, kus pilt oli tume',A.dark>0.3?'warn':'')}
+    ${kpi('AI vs liikumine',A.aiN+A.motN?pct(A.aiN/(A.aiN+A.motN))+' AI':'–',A.aiN+A.motN?`${A.aiN} AI · ${A.motN} liikumistuvastus`:'loendusi pole')}
+    ${kpi('Topelt ära hoitud',A.topelt,'sama inimest ei loetud kaks korda')}
+    ${kpi('Sees võib olla vale',A.outT>A.inT?'Jah':'Ei',A.outT>A.inT?'välja loeti rohkem kui sisse: sisenejaid jäi vahele':'sisse ≥ välja, nagu peab',A.outT>A.inT?'bad':'good')}
+  </div>`;
+}
+/* charts: plain SVG */
+function axisTimes(t0,t1,W,padL,y){
+  const span=t1-t0,step=span>6*3600e3?3600e3:span>2*3600e3?1800e3:span>45*60e3?900e3:300e3;
+  let out='';for(let t=Math.ceil(t0/step)*step;t<=t1;t+=step){const x=padL+(t-t0)/span*(W-padL-6);out+=`<text x="${x.toFixed(1)}" y="${y}" text-anchor="middle">${hm(t)}</text><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="4" y2="${y-14}" stroke="rgba(244,240,248,.06)"/>`}
+  return out;
+}
+function renderOcc(A){
+  const pts=A.H.filter(r=>r.t>=A.start-60e3);
+  if(pts.length<2){$('chOcc').innerHTML='<div class="empty">Joonis tekib, kui loendusi on rohkem.</div>';return}
+  const W=640,Hh=220,pl=30,pb=22,t0=A.start,t1=A.now,max=Math.max(4,Math.ceil(A.peak*1.25));
+  const X=t=>pl+(t-t0)/(t1-t0)*(W-pl-6),Y=v=>6+(1-v/max)*(Hh-pb-10);
+  let d=`M${X(Math.max(t0,pts[0].t)).toFixed(1)},${Y(pts[0].occ).toFixed(1)}`;
+  for(let i=1;i<pts.length;i++){d+=`H${X(pts[i].t).toFixed(1)}V${Y(pts[i].occ).toFixed(1)}`}
+  d+=`H${X(t1).toFixed(1)}`;
+  const area=d+`V${Y(0)}H${X(Math.max(t0,pts[0].t)).toFixed(1)}Z`;
+  const gaps=A.gaps.map(([a,b])=>`<rect x="${X(a).toFixed(1)}" y="4" width="${Math.max(2,X(b)-X(a)).toFixed(1)}" height="${Hh-pb-8}" fill="rgba(255,92,114,.12)"/>`).join('');
+  const yt=[0,Math.round(max/2),max].map(v=>`<text x="${pl-6}" y="${Y(v)+3}" text-anchor="end">${v}</text><line x1="${pl}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(244,240,248,.08)"/>`).join('');
+  $('chOcc').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Rahvas sees kogu õhtu">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B79CFF" stop-opacity=".45"/><stop offset="1" stop-color="#B79CFF" stop-opacity="0"/></linearGradient></defs>
+    ${yt}${axisTimes(t0,t1,W,pl,Hh-4)}${gaps}
+    <path d="${area}" fill="url(#g1)"/><path d="${d}" fill="none" stroke="#B79CFF" stroke-width="2.2" stroke-linejoin="round"/>
+    ${A.peakT?`<circle cx="${X(A.peakT).toFixed(1)}" cy="${Y(A.peak).toFixed(1)}" r="4" fill="#F4F0F8"/><text x="${X(A.peakT).toFixed(1)}" y="${(Y(A.peak)-9).toFixed(1)}" text-anchor="middle" style="fill:#F4F0F8">tipp ${A.peak}</text>`:''}
+  </svg>${A.gaps.length?'<div class="legend"><span><i style="background:rgba(255,92,114,.4)"></i>Kaamera ei saatnud andmeid</span></div>':''}`;
+}
+function renderFlow(A){
+  const B=15*60e3,t0=Math.floor(A.start/B)*B,n=Math.max(1,Math.ceil((A.now-t0)/B));
+  if(!A.ins.length&&!A.outs.length){$('chFlow').innerHTML='<div class="empty">Tulbad tekivad esimeste sisenejatega.</div>';return}
+  const bi=new Array(n).fill(0),bo=new Array(n).fill(0);
+  for(const [t,c] of A.ins){const i=Math.floor((t-t0)/B);if(i>=0&&i<n)bi[i]+=c}
+  for(const [t,c] of A.outs){const i=Math.floor((t-t0)/B);if(i>=0&&i<n)bo[i]+=c}
+  const W=640,Hh=220,pl=30,mid=100,max=Math.max(3,...bi,...bo),bw=(W-pl-6)/n;
+  const sc=v=>v/max*(mid-10);
+  let bars='';
+  for(let i=0;i<n;i++){const x=pl+i*bw+bw*.12,w=Math.max(1.5,bw*.76);
+    if(bi[i])bars+=`<rect x="${x.toFixed(1)}" y="${(mid-sc(bi[i])).toFixed(1)}" width="${w.toFixed(1)}" height="${sc(bi[i]).toFixed(1)}" rx="2" fill="#B79CFF"><title>${hm(t0+i*B)} sisse ${bi[i]}</title></rect>`;
+    if(bo[i])bars+=`<rect x="${x.toFixed(1)}" y="${mid+1}" width="${w.toFixed(1)}" height="${sc(bo[i]).toFixed(1)}" rx="2" fill="rgba(244,240,248,.35)"><title>${hm(t0+i*B)} välja ${bo[i]}</title></rect>`;
+    if(n<=16&&bi[i])bars+=`<text x="${(x+w/2).toFixed(1)}" y="${(mid-sc(bi[i])-4).toFixed(1)}" text-anchor="middle" style="fill:#F4F0F8">${bi[i]}</text>`}
+  $('chFlow').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Sisenejad ja väljujad 15 minuti kaupa">
+    <line x1="${pl}" x2="${W-6}" y1="${mid}" y2="${mid}" stroke="rgba(244,240,248,.25)"/>
+    <text x="${pl-6}" y="${mid-sc(max)+3}" text-anchor="end">${max}</text><text x="${pl-6}" y="${mid+sc(max)+3}" text-anchor="end">${max}</text>
+    ${bars}${axisTimes(t0,t0+n*B,W,pl,Hh-4)}</svg>`;
+}
+function renderHealth(A){
+  const s=A.lastStats;
+  if(!s&&!A.H.length){$('health').innerHTML='<div class="empty">Diagnostika tuleb Clubcounti programmist (uuem versioon saadab selle iga minut).</div>';return}
+  const g=A.gaps.slice(-6).map(([a,b])=>`<li><span class="t">${hm(a)}</span><span>Andmeid ei tulnud ${dur(b-a)}</span><span class="tag bad">katkestus</span></li>`).join('');
+  $('health').innerHTML=`<div class="kpis">
+    ${kpi('Kaamera',s&&s.kaamera?esc(s.kaamera):'–',s&&s.kaivitus?'programm käivitus '+hm(Date.parse(s.kaivitus)):'')}
+    ${kpi('Kiirus praegu',s&&s.fps?s.fps+'<small> fps</small>':'–',s&&s.fps?(s.fps>=10?'hea':'aeglane'):'',s&&s.fps?(s.fps>=10?'good':'warn'):'')}
+    ${kpi('Inimesi pildil',s?s.pildil:'–','praegu')}
+    ${kpi('Joon',s&&s.joon?Math.round(s.joon*100)+'%':'–',s&&s.suund?'sisse: '+esc(s.suund):'')}
+    ${kpi('Valgus',s?(s.hamar?'Hämar':'Hea'):'–',s&&s.hamar?'AI näeb halvemini':'',s&&s.hamar?'warn':'good')}
+    ${kpi('Viimane signaal',A.lastT?hms(A.lastT):'–',A.lastT?dur(Date.now()-A.lastT)+' tagasi':'')}
+  </div>${g?`<ul class="log" style="margin-top:6px">${g}</ul>`:''}`;
+}
+
+/* ---------- manual check count (stays on this device) ---------- */
+const MKEY=()=>'cc.uks.check.'+VENUE;
+function loadM(){try{const d=JSON.parse(localStorage.getItem(MKEY()));if(d&&Array.isArray(d.taps))return d}catch(e){}return {start:null,base:null,taps:[],notes:[]}}
+let M=loadM();
+const saveM=()=>{try{localStorage.setItem(MKEY(),JSON.stringify(M))}catch(e){}};
+function ensureStart(){if(!M.start){M.start=Date.now();M.base=live?{in:live.in_total,out:live.out_total}:{in:0,out:0};M.taps=[];M.notes=[]}}
+function tap(d){
+  ensureStart();M.taps.push({t:Date.now(),d});saveM();
+  if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}
+  renderCheck();
+}
+$('mIn').addEventListener('click',()=>tap(1));
+$('mOut').addEventListener('click',()=>tap(-1));
+$('mUndo').addEventListener('click',()=>{const a=M.taps[M.taps.length-1],b=M.notes[M.notes.length-1];if(b&&(!a||b.t>a.t))M.notes.pop();else M.taps.pop();saveM();renderCheck()});
+$('mStart').addEventListener('click',()=>{
+  if(M.taps.length&&!confirm('Alustad uut võrdlust. Praegused vajutused ('+M.taps.length+') kustuvad sellest seadmest. Laadi need enne alla, kui vajad neid.'))return;
+  M={start:Date.now(),base:live?{in:live.in_total,out:live.out_total}:{in:0,out:0},taps:[],notes:[]};saveM();renderCheck();toast('Uus võrdlus algas')});
+$('notes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-note]');if(!b)return;
+  let txt=b.dataset.note;if(txt==='__oma'){txt=prompt('Märkus');if(!txt)return}
+  ensureStart();M.notes.push({t:Date.now(),txt:txt.slice(0,200)});saveM();renderCheck();toast('Märkus: '+txt);
+});
+/* match each tap to a camera count of the same direction within ±10 s (greedy, nearest first) */
+function matchTaps(A){
+  const cam={1:[],'-1':[]};
+  for(const [t,n] of A.ins)if(t>=M.start-MATCH)for(let k=0;k<n;k++)cam[1].push({t,used:false});
+  for(const [t,n] of A.outs)if(t>=M.start-MATCH)for(let k=0;k<n;k++)cam[-1].push({t,used:false});
+  const res=M.taps.map(x=>({...x,hit:null}));
+  const pairs=[];
+  res.forEach((x,i)=>cam[x.d].forEach((c,j)=>{const dt=Math.abs(c.t-x.t);if(dt<=MATCH)pairs.push([dt,i,j,x.d])}));
+  pairs.sort((a,b)=>a[0]-b[0]);
+  for(const [dt,i,j,d] of pairs){if(res[i].hit!==null||cam[d][j].used)continue;res[i].hit=cam[d][j].t-res[i].t;cam[d][j].used=true}
+  const recent=Date.now()-MATCH;   // a camera count may still be on its way: don't call it a miss yet
+  const extra=[...cam[1].map(c=>({...c,d:1})),...cam[-1].map(c=>({...c,d:-1}))].filter(c=>!c.used&&c.t>=M.start&&c.t<=Date.now());
+  return {res,extra,recent};
+}
+function renderCheck(){
+  const A=analyse(),started=!!M.start;
+  const mi=M.taps.filter(x=>x.d>0).length,mo=M.taps.length-mi;
+  $('mCount').textContent=mi+' / '+mo;
+  $('mUndo').disabled=!M.taps.length&&!M.notes.length;
+  $('chkState').textContent=started?'algas '+hm(M.start)+' · '+dur(Date.now()-M.start):'Pole alustatud';
+  if(!started){$('cCount').textContent='– / –';$('acc').textContent='–';$('accS').textContent='vajuta esimest korda + või −';$('mLog').innerHTML='';return}
+  const ci=A.ins.filter(([t])=>t>=M.start).reduce((a,[,n])=>a+n,0),co=A.outs.filter(([t])=>t>=M.start).reduce((a,[,n])=>a+n,0);
+  $('cCount').textContent=ci+' / '+co;
+  const {res,extra,recent}=matchTaps(A);
+  const done=res.filter(x=>x.t<recent),hit=done.filter(x=>x.hit!==null).length,miss=done.length-hit,over=extra.filter(c=>c.t<recent).length;
+  if(done.length){
+    const recall=hit/done.length,prec=hit+over?hit/(hit+over):1;
+    $('acc').textContent=pct(recall);
+    $('acc').style.color=recall>=0.9?'var(--ok)':recall>=0.75?'var(--mid)':'var(--bad)';
+    $('accS').textContent=`tabas ${hit}, vahele ${miss}, üle ${over}${over?' ('+pct(1-prec)+')':''}`;
+  }else{$('acc').textContent='–';$('acc').style.color='';$('accS').textContent='ootan vajutusi'}
+  const items=[...res.map(x=>({t:x.t,k:'tap',x})),...extra.map(c=>({t:c.t,k:'extra',x:c})),...M.notes.map(n=>({t:n.t,k:'note',x:n}))].sort((a,b)=>b.t-a.t).slice(0,60);
+  $('mLog').innerHTML=items.map(({t,k,x})=>{
+    if(k==='note')return `<li><span class="t">${hms(t)}</span><span>✎ ${esc(x.txt)}</span><span class="tag mut">märkus</span></li>`;
+    const dir=x.d>0?'Sisse':'Välja';
+    if(k==='extra')return `<li><span class="t">${hms(t)}</span><span>Kaamera: ${dir}${t<recent?', sina ei vajutanud':''}</span><span class="tag ${t<recent?'mid':'mut'}">${t<recent?'üle loetud?':'ootab'}</span></li>`;
+    if(x.hit!==null)return `<li><span class="t">${hms(t)}</span><span>Sina: ${dir} · kaamera ${x.hit>=0?'+':''}${(x.hit/1000).toFixed(1)} s</span><span class="tag ok">tabas</span></li>`;
+    return `<li><span class="t">${hms(t)}</span><span>Sina: ${dir}</span><span class="tag ${t<recent?'bad':'mut'}">${t<recent?'vahele':'ootab'}</span></li>`;
+  }).join('');
+}
+
+/* ---------- CSV: camera history + manual taps + notes ---------- */
+$('csv').addEventListener('click',()=>{
+  const A=analyse(),lines=[['aeg','allikas','sündmus','sees','sisse_kokku','välja_kokku','fps','pildil','hamar','märkus'].join(';')];
+  const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+hms(t)};
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  let prev=null;
+  for(const r of A.H){const s=r.stats||{},ev=prev?(r.in_total>prev.in_total?'sisse +'+(r.in_total-prev.in_total):r.out_total>prev.out_total?'välja +'+(r.out_total-prev.out_total):'seis'):'algus';
+    lines.push([iso(r.t),'kaamera',ev,r.occ,r.in_total,r.out_total,s.fps??'',s.pildil??'',s.hamar?1:0,''].join(';'));prev=r}
+  if(M.start){const {res}=matchTaps(A);
+    for(const x of res)lines.push([iso(x.t),'käsitsi',x.d>0?'sisse':'välja','','','','','','',x.hit!==null?'kaamera tabas '+(x.hit/1000).toFixed(1)+' s':'kaamera ei lugenud'].join(';'));
+    for(const n of M.notes)lines.push([iso(n.t),'märkus','','','','','','','',q(n.txt)].join(';'))}
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`clubcount_${VENUE}_${iso(Date.now()).slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+let toastT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',2000)}
+function renderAll(){const A=analyse();renderHero(A);renderKpis(A);renderOcc(A);renderFlow(A);renderHealth(A);renderCheck()}
+const clock=()=>{$('clock').textContent=hm(Date.now())};
+clock();renderVenues();renderAll();fetchLive();
+setInterval(()=>{clock();if(document.visibilityState==='visible')fetchLive()},4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fetchLive()});
+// keep the screen on while checking at the door
+let wl=null;async function wake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}}
+wake();document.addEventListener('visibilitychange',wake);
+})();
+</script>
+</body>
+</html>

@@ -292,6 +292,40 @@ nav button[aria-selected=true]{color:var(--ac)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.bad{background:var(--bad)}
 .toast.warn{background:var(--mid)}
+/* events (Üritused) */
+.ev-list{display:flex;flex-direction:column;gap:10px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;transition:border-color .3s}
+.ev.top{border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+.ev.hl{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;background:var(--raise);padding:10px 0;align-self:start}
+.ev-date .disp{font-size:34px;font-weight:900;line-height:.85}
+.ev-date .mono{font-size:10.5px;color:var(--mut)}
+.ev-date.soon{background:var(--ac);color:var(--ink)}
+.ev-date.soon .mono{color:var(--ink)}
+.ev-body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ev-title{font-size:26px;line-height:.95;overflow-wrap:anywhere}
+.ev-where{font-size:14.5px;color:var(--mut)}
+.ev-where button{background:none;border:0;padding:0;color:var(--fg);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.ev-line{display:flex;flex-wrap:wrap;gap:6px}
+.ev-line span{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.ev-note{margin:0;font-size:13.5px;color:var(--mut)}
+.ev-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.ev-foot .mono{color:var(--mut);font-size:10.5px}
+.ev-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ev-btns .back{padding:6px 12px;font-size:13px}
+.ev-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 6px}
+.ev-head .disp{font-size:24px}
+/* tonight strip on the places tab */
+.tn{margin:18px -16px 0;padding:0 16px}
+.tn-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -16px;padding-inline:16px;scroll-snap-type:x mandatory}
+.tn-row::-webkit-scrollbar{display:none}
+.tn-card{flex:none;width:min(78%,290px);scroll-snap-align:start;text-align:left;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 22%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:18px;padding:14px;color:var(--fg);display:flex;flex-direction:column;gap:6px}
+.tn-card .disp{font-size:24px;line-height:.95;overflow-wrap:anywhere}
+.tn-card .mut{font-size:13.5px}
+.tn-more{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 16px;border:1px dashed var(--line);border-radius:18px;background:none;color:var(--ac);font-weight:600}
+.tonight{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ac)}
+.tonight .dot{color:var(--ac)}
+.door-link{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--fg);text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -308,13 +342,25 @@ nav button[aria-selected=true]{color:var(--ac)}
         <h1>Kuhu tänane<span>õhtu viib?</span></h1>
         <p>Tallinna 30 populaarsemat klubi ja baari. Vaata rahvaarvu, sissepääsu ja järjekorda, enne kui jope selga paned.</p>
       </div>
-      <div id="pilot" style="margin-bottom:16px"></div>
+      <div class="tn" id="tonight" hidden></div>
+      <div id="pilot" style="margin:16px 0"></div>
       <div class="search"><input type="search" id="q" placeholder="Otsi nime või tänavat" autocomplete="off" aria-label="Otsi kohta"></div>
       <div class="chips" id="areas" role="group" aria-label="Piirkond"></div>
       <div class="chips" id="chips" role="group" aria-label="Filtreeri" style="margin-top:0"></div>
       <div class="list" id="list"></div>
       <button class="btn btn-line" id="more" hidden style="width:100%;margin-top:10px">Näita rohkem</button>
       <p class="foot-note">Top 50 on valitud selle järgi, kui paljud tuntud juhendid ja arvustuste lehed (In Your Pocket, Visit Tallinn, Culture Trip, Spotted by Locals, Falstaff jt) kohta soovitavad. Iga koha allikad on koha lehel. Asukohad ja lahtiolekuajad on suuresti OpenStreetMapist (© OpenStreetMapi kaastöötajad, ODbL), kogutud 19.10.2026, ja võivad olla muutunud. Rahvaarv tuleb ainult klubi uksel töötavast Clubcounti loendurist. Kui loendur pole ühendatud, numbrit ei näidata.</p>
+    </section>
+
+    <!-- ÜRITUSED -->
+    <section class="view gut" id="v-events" role="tabpanel" aria-label="Üritused" hidden>
+      <div class="intro">
+        <h1>Mis täna<span>toimub?</span></h1>
+        <p>Klubiõhtud, peod ja kontserdid Tallinnas. D3, Club Studio ja Helitehase üritused uuenevad iga päev klubide lehtedelt. Vaata enne minekut üle.</p>
+      </div>
+      <div class="chips" id="evDays" role="group" aria-label="Päev"></div>
+      <div class="ev-list" id="evList"></div>
+      <p class="foot-note" id="evUpd"></p>
     </section>
 
     <!-- KAART -->
@@ -324,6 +370,7 @@ nav button[aria-selected=true]{color:var(--ac)}
 
     <!-- KLUBILE: pitch to an owner, on the spot -->
     <section class="view gut" id="v-pitch" role="tabpanel" aria-label="Klubile" hidden>
+      <div style="margin:14px 0 4px"><a class="door-link" href="uks.html"><span style="display:flex;flex-direction:column;gap:2px"><span class="mono mut" style="font-size:10.5px">Minu uks · otse kaamerast</span><b>Ukse leht ja õhtu statistika</b></span><span aria-hidden="true">→</span></a></div>
       <div class="p-top">
         <span class="mono mut">Klubidele ja baaridele</span>
         <select id="pVenue" aria-label="Vali koht"></select>
@@ -395,6 +442,11 @@ nav button[aria-selected=true]{color:var(--ac)}
     <!-- INFO -->
     <section class="view gut" id="v-info" role="tabpanel" aria-label="Info" hidden>
       <div class="sec">
+        <h2>Klubi uks</h2>
+        <a class="door-link" href="uks.html"><span style="display:flex;flex-direction:column;gap:2px"><span class="mono mut" style="font-size:10.5px">Proovitest · kaamera</span><b>Ukse leht ja õhtu statistika</b></span><span aria-hidden="true">→</span></a>
+        <button class="door-link" id="openDoorTab"><span style="display:flex;flex-direction:column;gap:2px"><span class="mono mut" style="font-size:10.5px">Ilma kaamerata</span><b>Käsitsi loendur ja brauseri AI kaamera</b></span><span aria-hidden="true">→</span></button>
+      </div>
+      <div class="sec">
         <h2>Ukse seaded</h2>
         <div class="card" style="gap:0">
           <div class="field"><label for="s-cap">Mahutavus<span>Lubatud inimesi korraga</span></label><input type="number" id="s-cap" min="1" max="20000" inputmode="numeric"></div>
@@ -457,9 +509,9 @@ nav button[aria-selected=true]{color:var(--ac)}
 
   <nav class="gut" role="tablist">
     <button role="tab" data-v="v-list" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Kohad</button>
+    <button role="tab" data-v="v-events" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2.2"/></svg>Üritused</button>
     <button role="tab" data-v="v-map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Kaart</button>
     <button role="tab" data-v="v-pitch" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Klubile</button>
-    <button role="tab" data-v="v-door" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg>Uks</button>
     <button role="tab" data-v="v-info" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
   </nav>
 </div>
@@ -570,6 +622,8 @@ nav button[aria-selected=true]{color:var(--ac)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="venues.js"></script>
+<script src="events.js"></script>
+<script src="events-auto.js"></script>
 <script>
 (function(){
 const KEY='clubcount.app.v2';
@@ -705,7 +759,7 @@ function pilotRemote(){
 function renderPilot(){
   const on=S.door.venue===PILOT_ID&&S.door.start,st=dstats(),rm=on?null:pilotRemote();
   $('pilot').innerHTML=`<div class="card" style="border-color:var(--ac)">
-    <div class="demo-tag mono"><b>Pilootprojekt</b><span>${on||rm?'Päris loendus · kaamera':'Kaamera loendus'}</span></div>
+    <div class="demo-tag mono"><b>Pilootprojekt</b><span style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap">${on||rm?'<span class="dot pulse" style="color:var(--ok)"></span>Otse kaamerast':'Kaamera loendus'}</span></div>
     ${on?`<div class="big"><span class="disp tab" style="color:var(--ac)">${st.occ}</span><span class="mut">inimest sees</span></div>
       <div class="mono mut tab">Sisse ${st.inT} · Välja ${st.outT} · Tipp ${st.peak} · algas ${hm(S.door.start)}</div>`
     :rm?`<div class="big"><span class="disp tab" style="color:var(--ac)">${rm.occ}</span><span class="mut">inimest sees</span></div>
@@ -713,8 +767,10 @@ function renderPilot(){
     :`<div class="disp" style="font-size:34px;color:var(--off)">Pole ühendatud</div>
       <p class="mut" style="margin:0;font-size:14.5px">Käivita kaamera. See loeb, kes ületab pildil joone, ja näitab siin, mitu inimest on sees.</p>`}
     <div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap">
-      <button class="btn" data-pilot="cam">${on?'Ava kaamera':'Käivita kaamera loendus'}</button>
-      ${on?'<button class="btn btn-line" data-pilot="door">Ukse loendur</button>':''}</div>
+      ${rm?`<a class="btn" href="uks.html" style="text-decoration:none">Ukse leht ja statistika →</a>`
+        :`<button class="btn" data-pilot="cam">${on?'Ava kaamera':'Käivita kaamera loendus'}</button>
+      ${on?'<button class="btn btn-line" data-pilot="door">Ukse loendur</button>':''}
+      <a class="btn btn-line" href="uks.html" style="text-decoration:none">Õhtu statistika →</a>`}</div>
   </div>`;
 }
 function pilotDoor(){
@@ -728,7 +784,7 @@ $('pilot').addEventListener('click',e=>{
   if(b.dataset.pilot==='door')show('v-door');else openCam(false);
 });
 function renderList(){
-  renderPilot();
+  renderPilot();renderTonight();
   $('areas').innerHTML=AREAS.map(([id,l])=>`<button class="chip" data-a="${id}" aria-pressed="${S.area===id}">${l}</button>`).join('');
   const scoped=PLACES.filter(inScope);
   $('chips').innerHTML=FILTERS.map(([id,l])=>`<button class="chip" data-f="${id}" aria-pressed="${S.filter===id}">${l} · ${scoped.filter(v=>matches(v,id)).length}</button>`).join('');
@@ -751,6 +807,7 @@ function renderList(){
         <span><span class="mut">Sissepääs</span> <b class="tab">${euro(price)}</b></span>
         ${L?`<span><span class="mut">Järjekord</span> <b class="tab">${L.queue?L.queue+' min':'Pole'}</b></span>`:''}
       </div>
+      ${(ev=>ev?`<div class="tonight"><span class="dot pulse"></span>Täna: ${esc(ev.title)}${ev.time?' · '+esc(ev.time):''}</div>`:'')(tonightAt(v.id))}
       ${v.about?`<p class="v-about">${esc(v.about)}</p>`:''}
       ${v.drink?`<div class="v-drink"><span class="mono">Tuntud jook</span> ${esc(v.drink)}</div>`:''}
     </div>`}).join('');
@@ -761,6 +818,86 @@ $('q').addEventListener('input',e=>{S.q=e.target.value.trim();shown=PAGE;renderL
 $('more').addEventListener('click',()=>{shown+=PAGE;renderList()});
 $('list').addEventListener('click',e=>{const v=e.target.closest('[data-id]');if(v)openSheet(v.dataset.id)});
 $('list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();openSheet(e.target.dataset.id)}});
+
+/* ---------- events (Üritused): events.js (hand-checked) + events-auto.js (GitHub robot, scripts/fetch_events.py, 3x a day).
+   A night that runs past midnight still counts as "today" until 06:00. ---------- */
+const EVENTS=(window.CC_EVENTS||[]).concat(window.CC_EVENTS_AUTO||[]).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+const TOP=['club-studio','d3'];
+const topRank=id=>{const i=TOP.indexOf(id);return i<0?TOP.length:i};
+const MON=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'];
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const parseYmd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function partyDay(){const d=new Date();if(d.getHours()<6)d.setDate(d.getDate()-1);return ymd(d)}
+function upcoming(){const t=partyDay();return EVENTS.filter(e=>e.date>=t)}
+function tonightAt(id){const t=partyDay(),c=ymd(new Date());return EVENTS.find(e=>e.venue===id&&(e.date===t||e.date===c))}
+function dayLabel(s){
+  const t=partyDay(),c=ymd(new Date()),tm=parseYmd(c);tm.setDate(tm.getDate()+1);
+  if(s===t)return 'Täna';if(s===c)return 'Täna õhtul';if(s===ymd(tm))return 'Homme';
+  const d=parseYmd(s);return DAYS_LONG[d.getDay()]+' '+d.getDate()+'.'+pad2(d.getMonth()+1);
+}
+const evPlace=e=>{const v=e.venue?venueById(e.venue):null;return v?v.name:(e.place||'')};
+let evDay='all';
+function evCard(e){
+  const d=parseYmd(e.date),v=e.venue?venueById(e.venue):null,today=e.date===partyDay();
+  return `<article class="ev${TOP.includes(e.venue)?' top':''}" id="ev-${esc(e.id)}">
+    <div class="ev-date${today||e.date===ymd(new Date())?' soon':''}"><span class="mono">${today||e.date===ymd(new Date())?'Täna':DAYS_LONG[d.getDay()].slice(0,3)}</span><span class="disp tab">${d.getDate()}</span><span class="mono">${MON[d.getMonth()]}</span></div>
+    <div class="ev-body">
+      <div class="disp ev-title">${esc(e.title)}</div>
+      <div class="ev-where">${v?`<button data-id="${v.id}">${esc(v.name)}</button>`:esc(e.place||'')}${e.time?` · <span class="tab">${esc(e.time)}${e.end?'–'+esc(e.end):''}</span>`:''}${e.age?' · '+esc(e.age):''}</div>
+      ${e.lineup&&e.lineup.length?`<div class="ev-line">${e.lineup.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      ${e.tiers&&e.tiers.length?`<p class="ev-note">${e.price===null?'Piletid on välja müüdud':`Pilet praegu <b class="tab">${euro(e.price)}</b>`} · klubi lehe järgi</p><div class="ev-line">${e.tiers.map(t=>`<span${t.out?' style="text-decoration:line-through;opacity:.6"':''}>${esc(t.l)} ${t.p}€</span>`).join('')}</div>`:''}
+      ${e.note?`<p class="ev-note">${esc(e.note)}</p>`:''}
+      <div class="ev-foot"><span class="mono">${esc(e.src||'')}</span><span class="ev-btns"><button class="back" data-share="${esc(e.id)}" aria-label="Jaga sõbraga">Jaga</button>${e.url?`<a class="back" href="${esc(e.url)}" target="_blank" rel="noopener">Info ja piletid ↗</a>`:''}</span></div>
+    </div></article>`;
+}
+function renderEvents(){
+  const up=upcoming(),days=[...new Set(up.map(e=>e.date))];
+  if(evDay!=='all'&&!days.includes(evDay))evDay='all';
+  $('evDays').innerHTML=[['all','Kõik · '+up.length]].concat(days.slice(0,14).map(d=>[d,dayLabel(d)]))
+    .map(([id,l])=>`<button class="chip" data-d="${id}" aria-pressed="${evDay===id}">${l}</button>`).join('');
+  const rows=up.filter(e=>evDay==='all'||e.date===evDay).sort((a,b)=>a.date.localeCompare(b.date)||topRank(a.venue)-topRank(b.venue)||(a.time||'').localeCompare(b.time||''));
+  let html='',last='';
+  for(const e of rows){
+    if(evDay==='all'&&e.date!==last){last=e.date;html+=`<div class="ev-head"><span class="disp">${dayLabel(e.date)}</span><span class="mono mut">${rows.filter(x=>x.date===e.date).length} üritust</span></div>`}
+    html+=evCard(e);
+  }
+  $('evList').innerHTML=rows.length?html:`<div class="empty">Praegu pole ühtegi üritust kirjas. Vaata varsti uuesti.</div>`;
+  $('evUpd').textContent='Üritused on klubide kodulehtedelt (clubstudio.ee, d-3.ee, helitehas.ee) ja käsitsi kontrollitud lehtedelt. Kellaaeg ja hind võivad muutuda: vaata enne minekut klubi lehelt üle.';
+}
+function renderTonight(){
+  const t=partyDay(),c=ymd(new Date()),list=EVENTS.filter(e=>e.date===t||e.date===c).sort((a,b)=>a.date.localeCompare(b.date)||topRank(a.venue)-topRank(b.venue));
+  const el=$('tonight');el.hidden=!list.length;if(!list.length)return;
+  el.innerHTML=`<div class="row" style="margin-bottom:8px"><span class="mono" style="color:var(--ac)"><span class="dot pulse" style="margin-right:7px"></span>Täna õhtul · ${list.length}</span><button class="ghost" data-goev style="padding:5px 12px;font-size:13px">Kõik üritused →</button></div>
+    <div class="tn-row">${list.map(e=>`<button class="tn-card" data-ev="${esc(e.id)}"><span class="mono mut">${e.date!==t?'Täna õhtul · ':''}${e.time?esc(e.time)+' · ':''}${esc(evPlace(e))}</span><span class="disp">${esc(e.title)}</span>${e.price!==null&&e.price!==undefined?`<span class="mut">Pilet ${euro(e.price)}</span>`:''}</button>`).join('')}
+    <button class="tn-more" data-goev>Kõik →</button></div>`;
+}
+$('tonight').addEventListener('click',e=>{
+  const c=e.target.closest('[data-ev]');if(c){openEvent(c.dataset.ev);return}
+  if(e.target.closest('[data-goev]')){evDay='all';show('v-events')}
+});
+function openEvent(id){
+  if(!EVENTS.some(e=>e.id===id))return;
+  evDay='all';show('v-events');
+  const el=document.getElementById('ev-'+id);
+  if(el){document.querySelectorAll('.ev.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),60)}
+}
+$('evDays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;evDay=b.dataset.d;renderEvents();$('v-events').scrollTop=0});
+$('evList').addEventListener('click',e=>{
+  const s=e.target.closest('[data-share]');if(s){shareEvent(s.dataset.share);return}
+  const b=e.target.closest('[data-id]');if(b)openSheet(b.dataset.id);
+});
+/* sharing: the phone's own share sheet, or copy the link where there is none */
+const APP_URL='https://justfishy53.github.io/clubcount/';
+function appUrl(){return !inFrame&&/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL}
+async function shareIt(title,text,url){
+  if(navigator.share){try{await navigator.share({title,text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Link kopeeritud. Kleebi see sõbrale.')}catch(err){toast(text+' '+url)}
+}
+function shareEvent(id){
+  const e=EVENTS.find(x=>x.id===id);if(!e)return;
+  const lbl=dayLabel(e.date),when=lbl.toLowerCase()+(e.time?' kell '+e.time:'');
+  shareIt(e.title,`${e.title} · ${evPlace(e)}, ${when}. Tuled ka?`,appUrl()+'#e-'+e.id);
+}
 
 /* ---------- detail sheet ---------- */
 let openId=null;
@@ -804,6 +941,7 @@ function renderSheet(){
     ${photo}
     ${v.warn?`<div class="warn">${esc(v.warn)}</div>`:''}
     ${live}
+    ${(evs=>evs.length?`<div class="card"><span class="mono mut">Tulevad üritused</span><div class="kv">${evs.map(e=>`<div class="${e.date===partyDay()?'today':''}"><span>${dayLabel(e.date)}${e.time?' · '+esc(e.time):''}</span><span><a href="#e-${esc(e.id)}" data-openev="${esc(e.id)}">${esc(e.title)}</a></span></div>`).join('')}</div></div>`:'')(upcoming().filter(e=>e.venue===v.id).slice(0,5))}
     <div class="two">
       <div class="card"><span class="mono mut">Sissepääs</span>${price===null?`<span class="na">Pole teada</span>`:`<span class="disp tab">${euro(price)}</span>`}${v.priceNote&&!(L&&L.price!==null)?`<span class="mut" style="font-size:13px">${esc(v.priceNote)}</span>`:''}</div>
       <div class="card"><span class="mono mut">Järjekord</span>${L?`<span class="disp tab">${L.queue?L.queue+'<span style="font-size:22px"> min</span>':'Pole'}</span>`:`<span class="na">Pole teada</span>`}</div>
@@ -831,6 +969,7 @@ $('sheet').addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){closeSheet();return}
   const s=e.target.closest('[data-star]');if(s){const id=s.dataset.star,i=S.favs.indexOf(id);if(i>=0)S.favs.splice(i,1);else S.favs.push(id);save();renderSheet();renderList()}
   const pt=e.target.closest('[data-pitch]');if(pt){S.pitch=pt.dataset.pitch;save();closeSheet();show('v-pitch');return}
+  const oe=e.target.closest('[data-openev]');if(oe){e.preventDefault();const id=oe.dataset.openev;closeSheet();setTimeout(()=>openEvent(id),80);return}
   const dp=e.target.closest('[data-delphoto]');if(dp){e.preventDefault();try{localStorage.removeItem('cc-photo-'+dp.dataset.delphoto)}catch(err){}renderSheet();renderList()}
 });
 /* own photo: resized to 900 px JPEG and kept on this device only */
@@ -1444,6 +1583,8 @@ $('kForm').addEventListener('submit',async e=>{
   renderDoor();renderShare();renderList();renderMarkers();kioskOn();if(CLOUD.url)doorPushNow();
 });
 
+$('openDoorTab').addEventListener('click',()=>show('v-door'));
+
 /* ---------- install / PWA ---------- */
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
@@ -1456,6 +1597,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==v);
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   if(v==='v-list')renderList();
+  if(v==='v-events')renderEvents();
   if(v==='v-map'){initMap();if(map)setTimeout(()=>{map.invalidateSize();renderMarkers()},60)}
   if(v==='v-door'){renderDoor();renderCamConn();wakeOn()}
   if(v==='v-info'){renderSet();renderShare()}
@@ -1475,6 +1617,13 @@ else if(location.hash==='#piloot-aken'){
   history.replaceState(null,'',location.pathname);
   if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){S.camSrc={type:'screen'};save();renderCamConn()}
   show('v-list');if(pilotDoor())openCam(false);
+}
+else{
+  const h=location.hash;
+  if(h.startsWith('#e-'))openEvent(decodeURIComponent(h.slice(3)));
+  else if(h.startsWith('#v-')&&venueById(h.slice(3)))openSheet(h.slice(3));
+  else if(h==='#uks')show('v-door');
+  else if(h==='#uritused')show('v-events');
 }
 window.addEventListener('storage',e=>{if(e.key===KEY){S=load();renderList();renderDoor();renderMarkers()}});
 })();

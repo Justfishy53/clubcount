@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "name": "clubstudio.ee",
+      "type": "wp",
+      "club": "Club Studio",
+      "url": "https://clubstudio.ee/wp-json/wp/v2/event",
+      "title_strip": "\\s+(at|en el)\\s+(the\\s+)?(club\\s+)?studio\\b.*$",
+      "enabled": true
+    },
+    {
+      "name": "GateMe",
+      "type": "gateme",
+      "club": "D3",
+      "url": "https://gateme.com/et/D3Tallinn/",
+      "title_strip": "\\s+[|I]\\s+(\\d{2}\\.\\d{2}|D3)\\b",
+      "enabled": false
+    },
+    {
+      "name": "d-3.ee",
+      "type": "wp",
+      "club": "D3",
+      "url": "https://www.d-3.ee/wp-json/wp/v2/event",
+      "enabled": true
+    },
+    {
+      "name": "helitehas.ee",
+      "type": "helitehas",
+      "club": "Helitehas",
+      "url": "https://helitehas.ee/",
+      "enabled": true
+    }
+  ]
+}
