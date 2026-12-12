@@ -356,7 +356,7 @@ function renderHero(A){
   if(!L){cam.className='cam warn';$('camTxt').innerHTML=lastFetchOk?`Kohal <b>${esc(NAMES[VENUE]||VENUE)}</b> pole veel ühtegi loendust. Käivita Clubcount arvutis.`:'Pilvega ei saa ühendust. Kontrolli internetti.'}
   else if(!L.active){cam.className='cam warn';$('camTxt').innerHTML=`Loendur on välja lülitatud (viimati ${hm(Date.parse(L.updated_at))}).`}
   else if(age>LIVE_OK){cam.className='cam bad';$('camTxt').innerHTML=`<b>Kaamera vaikib ${dur(age)}.</b> Kontrolli, et Clubcount töötab ja arvuti on samas WiFis.`}
-  else{cam.className='cam ok';$('camTxt').innerHTML=`<b>Kaamera elus</b> · uuendatud ${Math.max(0,Math.round(age/1000))} s tagasi${s&&s.fps?` · ${s.fps} kaadrit/s`:''}${s&&s.pildil?` · pildil ${s.pildil}`:''}${s&&s.hamar?' · hämar':''}`}
+  else{cam.className='cam ok';$('camTxt').innerHTML=`<b>Kaamera elus</b> · uuendatud ${Math.max(0,Math.round(age/1000))} s tagasi${s&&s.fps?` · ${s.fps} kaadrit/s`:''}${s&&s.pildil?` · pildil ${s.pildil}`:''}${s&&s.hamar?' · hämar':''}${s&&s.rezhiim==='uks'?' · loeb ukse järgi':''}${s&&s.uks_ilma?` · uksel ${s.uks_ilma}× ilma loenduseta`:''}`}
   $('live').className='chip-live mono'+(fresh?'':' bad');
 }
 function kpi(label,v,sub,cls){return `<div class="kpi ${cls||''}"><span class="mono">${label}</span><span class="v">${v}</span>${sub?`<span class="s">${sub}</span>`:''}</div>`}
