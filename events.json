@@ -1,66 +1,7 @@
 {
-  "updated": "2026-12-12T00:11+02:00",
-  "count": 21,
+  "updated": "2026-12-13T20:42+02:00",
+  "count": 19,
   "events": [
-    {
-      "club": "D3",
-      "title": "APRES-SKI",
-      "start": "2026-12-12T23:00+02:00",
-      "location": "",
-      "url": "https://www.d-3.ee/events/apres-ski-4/",
-      "source": "d-3.ee",
-      "price": 10,
-      "tiers": [
-        {
-          "l": "FB Going kuni 00.00",
-          "p": 6,
-          "out": false
-        },
-        {
-          "l": "Tavapilet",
-          "p": 10,
-          "out": false
-        },
-        {
-          "l": "Priority",
-          "p": 15,
-          "out": false
-        }
-      ],
-      "id": "dda268ee0cf9"
-    },
-    {
-      "club": "Club Studio",
-      "title": "Studio 15th Birthday vol 2",
-      "start": "2026-12-12T23:00+02:00",
-      "location": "",
-      "url": "https://clubstudio.ee/event/studio-15th-birthday-vol-2-at-studio-12-12/",
-      "source": "clubstudio.ee",
-      "price": 15,
-      "tiers": [
-        {
-          "l": "ISIC kaardiga kogu öö",
-          "p": 7,
-          "out": false
-        },
-        {
-          "l": "FB Going kuni 00.00",
-          "p": 9,
-          "out": false
-        },
-        {
-          "l": "Tavapilet",
-          "p": 15,
-          "out": false
-        },
-        {
-          "l": "Fasttrack",
-          "p": 20,
-          "out": false
-        }
-      ],
-      "id": "dc9ec4ef8e43"
-    },
     {
       "club": "D3",
       "title": "rämmar jõulud",
