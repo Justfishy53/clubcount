@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14T22:15+02:00",
-  "count": 21,
+  "updated": "2026-12-16T01:59+02:00",
+  "count": 22,
   "events": [
     {
       "club": "Club Studio",
@@ -105,35 +105,12 @@
     },
     {
       "club": "D3",
-      "title": "Selecta: Mozey (UK) @Tallinn",
+      "title": "Selecta: Mozey (UK)",
       "start": "2026-12-19T23:00+02:00",
       "location": "",
-      "url": "https://www.d-3.ee/events/selecta-mozey-uk/",
-      "source": "d-3.ee",
-      "price": 20,
-      "tiers": [
-        {
-          "l": "Early Bird",
-          "p": 15,
-          "out": true
-        },
-        {
-          "l": "Regular Bird",
-          "p": 20,
-          "out": false
-        },
-        {
-          "l": "Late Bird",
-          "p": 30,
-          "out": false
-        },
-        {
-          "l": "Priority",
-          "p": 35,
-          "out": false
-        }
-      ],
-      "id": "0599bc964b5e"
+      "url": "https://gateme.com/et/D3Tallinn/104427-selecta-mozey-uk-tallinn/",
+      "source": "käsitsi",
+      "id": "65b4085973db"
     },
     {
       "club": "Club Studio",
@@ -166,6 +143,38 @@
         }
       ],
       "id": "a99d8e4714b4"
+    },
+    {
+      "club": "D3",
+      "title": "Selecta: Mozey (UK) @Tallinn",
+      "start": "2026-12-19T23:30+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/selecta-mozey-uk/",
+      "source": "d-3.ee",
+      "price": 20,
+      "tiers": [
+        {
+          "l": "Early Bird",
+          "p": 15,
+          "out": true
+        },
+        {
+          "l": "Regular Bird",
+          "p": 20,
+          "out": false
+        },
+        {
+          "l": "Late Bird",
+          "p": 30,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 35,
+          "out": false
+        }
+      ],
+      "id": "3be57ae0e6e5"
     },
     {
       "club": "D3",
