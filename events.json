@@ -1,39 +1,7 @@
 {
-  "updated": "2026-12-16T01:59+02:00",
-  "count": 22,
+  "updated": "2026-12-18T12:13+02:00",
+  "count": 21,
   "events": [
-    {
-      "club": "Club Studio",
-      "title": "NOORED JA NÄLJASED",
-      "start": "2026-12-17T23:00+02:00",
-      "location": "",
-      "url": "https://clubstudio.ee/event/noored-ja-naljased-at-studio-thursdays-17-12/",
-      "source": "clubstudio.ee",
-      "price": 15,
-      "tiers": [
-        {
-          "l": "ISIC kaardiga kogu öö",
-          "p": 7,
-          "out": false
-        },
-        {
-          "l": "FB Going kuni 00.00",
-          "p": 5,
-          "out": false
-        },
-        {
-          "l": "Tavapilet",
-          "p": 15,
-          "out": false
-        },
-        {
-          "l": "Fasttrack",
-          "p": 20,
-          "out": false
-        }
-      ],
-      "id": "3c2ee9249686"
-    },
     {
       "club": "D3",
       "title": "rämmar jõulud",
@@ -41,11 +9,26 @@
       "location": "",
       "url": "https://www.d-3.ee/events/rammar-joulud/",
       "source": "d-3.ee",
-      "price": 10,
+      "price": 15,
       "tiers": [
         {
-          "l": "Pilet",
+          "l": "Early Bird",
           "p": 10,
+          "out": true
+        },
+        {
+          "l": "Regular Bird",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Late Bird / uksel",
+          "p": 19,
+          "out": false
+        },
+        {
+          "l": "Priority",
+          "p": 25,
           "out": false
         }
       ],
