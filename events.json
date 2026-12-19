@@ -1,71 +1,7 @@
 {
-  "updated": "2026-12-18T12:13+02:00",
-  "count": 21,
+  "updated": "2026-12-19T11:46+02:00",
+  "count": 19,
   "events": [
-    {
-      "club": "D3",
-      "title": "rämmar jõulud",
-      "start": "2026-12-18T23:00+02:00",
-      "location": "",
-      "url": "https://www.d-3.ee/events/rammar-joulud/",
-      "source": "d-3.ee",
-      "price": 15,
-      "tiers": [
-        {
-          "l": "Early Bird",
-          "p": 10,
-          "out": true
-        },
-        {
-          "l": "Regular Bird",
-          "p": 15,
-          "out": false
-        },
-        {
-          "l": "Late Bird / uksel",
-          "p": 19,
-          "out": false
-        },
-        {
-          "l": "Priority",
-          "p": 25,
-          "out": false
-        }
-      ],
-      "id": "3dc7e04cfc35"
-    },
-    {
-      "club": "Club Studio",
-      "title": "Sidequest",
-      "start": "2026-12-18T23:00+02:00",
-      "location": "",
-      "url": "https://clubstudio.ee/event/sidequest-at-studio-18-12/",
-      "source": "clubstudio.ee",
-      "price": 15,
-      "tiers": [
-        {
-          "l": "ISIC kaardiga kogu öö",
-          "p": 7,
-          "out": false
-        },
-        {
-          "l": "FB Going kuni 00.00",
-          "p": 9,
-          "out": false
-        },
-        {
-          "l": "Tavapilet",
-          "p": 15,
-          "out": false
-        },
-        {
-          "l": "Fasttrack",
-          "p": 20,
-          "out": false
-        }
-      ],
-      "id": "46263143f738"
-    },
     {
       "club": "Helitehas",
       "title": "Týr · Twilight Force · Dragonland",
