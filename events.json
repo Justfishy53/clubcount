@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22T22:39+02:00",
-  "count": 15,
+  "updated": "2026-12-23T22:21+02:00",
+  "count": 16,
   "events": [
     {
       "club": "D3",
@@ -169,6 +169,33 @@
       "price": null,
       "tiers": [],
       "id": "139d739c7914"
+    },
+    {
+      "club": "D3",
+      "title": "D3NCE",
+      "start": "2027-01-09T23:00+02:00",
+      "location": "",
+      "url": "https://www.d-3.ee/events/d3nce/",
+      "source": "d-3.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "FB Going kuni 00:00",
+          "p": 10,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Eelmüügipilet (kehtib kogu öö)",
+          "p": 10,
+          "out": false
+        }
+      ],
+      "id": "a2da8cb055b3"
     },
     {
       "club": "D3",
