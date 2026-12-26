@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tööd</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tööd">
+<link rel="icon" href="ikoon-192.png"><link rel="apple-touch-icon" href="ikoon-192.png">
+<meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101614" media="(prefers-color-scheme: dark)">
+<style>
+:root { --bg: #eef1f0; --surface: #fff; --fg: #14201c; --muted: #51605a; --line: #cfd8d4; --go: #0c6b43; --go-fg: #fff; --go-soft: #dcefe5; --err: #b3261e; --err-soft: #fbe6e4;
+  --vedu: #9a4306; --vedu-s: #fbe8d9; --shorts: #5b27bd; --shorts-s: #ece4fb; --video: #0a5590; --video-s: #ddebf7;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101614; --surface: #1a2320; --fg: #e8eeeb; --muted: #a0b0a9; --line: #34423c; --go: #5fd19b; --go-fg: #06281a; --go-soft: #17372a; --err: #ff9d94; --err-soft: #3b1c19;
+  --vedu: #ffb27d; --vedu-s: #3a2413; --shorts: #c4a8ff; --shorts-s: #2c2147; --video: #8cc4f5; --video-s: #15293a; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); min-height: 100dvh; }
+main { max-width: 640px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom)); }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.015em; margin: 0; }
+h2 { font-size: 15px; margin: 26px 0 8px; color: var(--muted); font-weight: 650; }
+p { margin: 0; }
+.pea { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; min-height: 44px; }
+.kaart { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 14px; }
+.kaart + .kaart { margin-top: 12px; }
+.ylal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.silt { font-weight: 650; font-size: 14px; border-radius: 8px; padding: 4px 10px; }
+.vedu { color: var(--vedu); background: var(--vedu-s); } .shorts { color: var(--shorts); background: var(--shorts-s); } .toode, .kinnisvara { color: var(--video); background: var(--video-s); }
+.aeg, .vaike { color: var(--muted); font-size: 14px; }
+.nimi { font-size: 22px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.luhike { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.tekst { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; } dt { color: var(--muted); } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.nupud { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+.rida { display: flex; flex-wrap: wrap; gap: 10px; }
+.n { font: 650 16px/1.2 var(--font); min-height: 52px; padding: 12px 18px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.n:hover { border-color: var(--go); }
+.go { background: var(--go); border-color: var(--go); color: var(--go-fg); }
+.rida .n { flex: 1 1 auto; }
+.vaikne { border-color: transparent; background: none; color: var(--muted); min-height: 44px; padding: 8px 12px; }
+textarea, input { width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+textarea { min-height: 150px; resize: vertical; }
+.jarg { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 2px; cursor: pointer; }
+.jarg b { font-weight: 600; overflow-wrap: anywhere; } .jarg span { color: var(--muted); font-size: 14px; }
+.tyhi { padding: 26px 20px; } .tyhi b { font-size: 20px; }
+.viga { background: var(--err-soft); color: var(--err); border-radius: 12px; padding: 12px 14px; font-weight: 600; margin-bottom: 14px; }
+nav { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+nav button { flex: 0 1 160px; min-height: 62px; font: 600 15px/1.2 var(--font); border: 0; border-top: 3px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+nav button[aria-current=page] { color: var(--go); border-top-color: var(--go); }
+nav i { font-style: normal; background: var(--go); color: var(--go-fg); border-radius: 99px; padding: 1px 8px; margin-left: 6px; font-size: 13px; }
+#teade { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: var(--bg); border-radius: 13px; padding: 6px 8px 6px 18px; display: flex; gap: 10px; align-items: center; white-space: nowrap; box-shadow: 0 8px 28px rgb(0 0 0 / .28); }
+#teade button { font: 650 15px var(--font); background: none; border: 0; color: inherit; text-decoration: underline; min-height: 40px; padding: 0 10px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.kiibid { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px; scrollbar-width: none; }
+.kiibid button { flex: none; font: 600 15px/1 var(--font); min-height: 42px; padding: 0 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.kiibid button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.kohe { color: var(--err); background: var(--err-soft); }
+.link { color: var(--go); font-weight: 600; }
+.sammud { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sammud li { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.sammud li:first-child { border-top: 0; }
+.sammud .nr { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--go); color: var(--go); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.sammud .tehtud .nr { background: var(--go); color: var(--go-fg); }
+.sammud b { line-height: 1.35; padding-top: 3px; } .sammud .sisu { grid-column: 2; display: grid; gap: 10px; }
+.sammud .tehtud .sisu { display: none; }
+label.v { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+.vota { width: 100%; }
+</style>
+</head>
+<body>
+<main id="sisu"></main>
+<div id="teade" role="status" hidden><span></span><button>Võta tagasi</button></div>
+<nav aria-label="Vaated"><button data-v="uued">Uued</button><button data-v="firmad">Firmad</button><button data-v="minu">Minu tööd</button><button data-v="veel">Seaded</button></nav>
+<script>
+const PILV = { url: 'https://ulwaucpgajoevczamgmi.supabase.co', key: 'sb_publishable_YQ6Yyn2uiPG275Gt3dJzvQ_zHy0g5xT' };
+const KOHALIK = /^(127\.0\.0\.1|localhost)$/.test(location.hostname), BAAS = KOHALIK ? location.origin : PILV.url, $ = id => document.getElementById(id);
+const el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k.flat(Infinity).filter(x => x != null && x !== false && x !== '')); return e; };
+const NIMED = { vedu: 'Vedu', shorts: 'Shortsid', toode: 'Video tootele', kinnisvara: 'Video kinnisvarale' };
+const hoid = { loe: (k, d) => { try { return JSON.parse(localStorage.getItem('too_' + k)) ?? d; } catch { return d; } }, pane: (k, v) => { try { localStorage.setItem('too_' + k, JSON.stringify(v)); } catch { } } };
+/* Võti tuleb sinu salalingist (#v=…) ja jääb sellesse seadmesse. iPhone'i avaekraani äpil on oma mälu, seega jääb seal võti lingi sisse. */
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, ANDROID = /android/i.test(navigator.userAgent), APINA = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (IOS) document.querySelector('link[rel=manifest]').remove();
+const hv = location.hash.match(/v=([\w-]{20,})/); if (hv) { hoid.pane('voti', hv[1]); if (!IOS) history.replaceState(null, '', location.pathname); }
+let paigaldus = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); paigaldus = e; if (!kiri) joonista(); }); addEventListener('appinstalled', () => { mina.laetud = true; hoid.pane('mina', mina); paigaldus = null; joonista(); teata('Äpp on nüüd avaekraanil'); });
+let VOTI = hoid.loe('voti', ''), vaade = 'uued', filter = 'koik', valitud = null, kiri = null, K = hoid.loe('puhver', []), SE = hoid.loe('seaded', {}), viga = '', laetud = K.length > 0, uuendatud = hoid.loe('aeg', 0);
+const mina = hoid.loe('mina', { tel: '', teavitus: false, jagatud: false });
+async function rpc(nimi, keha) { const r = await fetch(`${BAAS}/rest/v1/rpc/${nimi}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PILV.key }, body: JSON.stringify({ p_voti: VOTI, ...keha }), signal: AbortSignal.timeout(15000) }); if (!r.ok) throw Error(r.status); return r.json(); }
+let laeb = false;
+async function lae() {
+  if (!VOTI) return joonista(); if (laeb) return; laeb = true;
+  try {
+    /* Andmebaas ja avalikud kuulutused eraldi: kui andmebaas ei vasta, on kuulutused ikka näha ja sinu valikud jäävad telefoni meelde */
+    let kinni = false; const [A0, L] = await Promise.all([rpc('too_loe', {}).catch(() => { kinni = true; return null; }), fetch('leiud.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); })]);
+    if (!kinni && Array.isArray(A0)) for (const [id, x] of Object.entries(OOTEL)) if (await rpc('too_seis', { p_id: id, p_liik: 'leid', p_staatus: x.staatus, p_andmed: x.andmed }).catch(() => '') === 'ok') { const y = A0.find(z => z.id === id); y ? y.staatus = x.staatus : A0.push({ id, liik: 'leid', loodud: new Date().toISOString(), andmed: x.andmed, staatus: x.staatus }); delete OOTEL[id]; hoid.pane('ootel', OOTEL); }
+    const A = kinni ? [...K.filter(x => x.liik !== 'leid'), ...Object.entries(OOTEL).map(([id, x]) => ({ id, liik: 'leid', loodud: x.andmed.leitud, andmed: x.andmed, staatus: x.staatus })), ...K.filter(x => x.liik === 'leid' && x.staatus !== 'uus' && !OOTEL[x.id])] : A0;
+    if (!Array.isArray(A)) { hoid.pane('voti', ''); VOTI = ''; viga = 'See võti ei sobi. Ava äpp uuesti oma salalingist.'; return; }
+    const seis = Object.fromEntries(A.filter(x => x.liik === 'leid').map(x => [x.id, x])), tana = new Date().toISOString().slice(0, 10), kp = s => /^\d\d\./.test(s) ? s.split('.').reverse().join('-') : s;
+    if (!kinni) SE = (A.find(x => x.liik === 'seaded') || {}).andmed || {};
+    K = [...A.filter(x => x.liik === 'tellimus' || x.liik === 'paku'), ...L.leiud.filter(x => !x.lopp || kp(x.lopp) >= tana).map(x => ({ id: x.id, liik: 'leid', loodud: x.leitud, staatus: (seis[x.id] || {}).staatus || 'uus', andmed: x })),
+      ...A.filter(x => x.liik === 'leid' && x.staatus === 'vastu' && !L.leiud.some(y => y.id === x.id))].filter(x => x.andmed && x.andmed.teenus);
+    viga = kinni ? 'Tellimuste andmebaas ei vasta praegu. Kuulutused on näha, aga uued soovid ja firmade kirjad tulevad siia siis, kui see uuesti töötab.' : ''; laetud = true; uuendatud = Date.now(); hoid.pane('puhver', K); hoid.pane('seaded', SE); hoid.pane('aeg', uuendatud);
+  } catch { viga = laetud ? 'Internetti pole. Näed viimati salvestatud seisu.' : 'Ühendust ei saanud. Kontrolli internetti, proovin ise uuesti.'; } finally { laeb = false; if (!kiri && !document.activeElement?.matches('input,textarea')) joonista(); }
+}
+const aeg = s => { const m = (Date.now() - new Date(s)) / 6e4; return m < 1 ? 'praegu' : m < 60 ? `${Math.round(m)} min tagasi` : m < 1440 ? `${Math.round(m / 60)} h tagasi` : m < 2880 ? 'eile' : new Date(s).toLocaleDateString('et-EE', { day: 'numeric', month: 'long' }); };
+const kpv = s => (s || '').replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$3.$2.$1');
+const pealk = x => x.liik === 'tellimus' ? x.andmed.nimi : x.andmed.pealkiri || x.andmed.firma;
+const liigid = { koik: ['Kõik', () => true], soov: ['Soovijad', x => x.liik === 'tellimus'], ots: ['Üksikud otsad', x => x.andmed.tyyp === 'hange'], asendus: ['Asendused', x => x.andmed.tyyp === 'asendus'], pikk: ['Pikad otsad', x => !!x.andmed.pikk] };
+const jrk = x => x.liik === 'tellimus' ? 0 : x.andmed.tyyp === 'hange' ? 1 : x.andmed.kohe ? 2 : 3;
+const uued = () => K.filter(x => x.liik !== 'paku' && x.staatus === 'uus').sort((a, b) => jrk(a) - jrk(b) || new Date(b.loodud) - new Date(a.loodud));
+let teateT; function teata(tekst, tagasi) { const t = $('teade'); t.firstChild.textContent = tekst; t.lastChild.hidden = !tagasi; t.style.paddingRight = tagasi ? '' : '18px'; t.lastChild.onclick = () => { t.hidden = true; tagasi(); }; t.hidden = false; clearTimeout(teateT); teateT = setTimeout(() => t.hidden = true, 6000); }
+const OOTEL = hoid.loe('ootel', {});   /* valikud, mis pole veel andmebaasi jõudnud */
+const tood = new Set();   /* topeltvajutus ei salvesta kaks korda */
+async function sea(x, staatus, tekst, vaikselt) {
+  if (tood.has(x.id)) return; tood.add(x.id); const enne = x.staatus; x.staatus = staatus; joonista();
+  try { const jah = await rpc('too_seis', { p_id: x.id, p_liik: x.liik, p_staatus: staatus, p_andmed: x.liik === 'leid' ? x.andmed : null }).catch(() => ''); if (jah !== 'ok') { if (x.liik !== 'leid') throw 0; OOTEL[x.id] = { staatus, andmed: x.andmed }; hoid.pane('ootel', OOTEL); } hoid.pane('puhver', K); if (!vaikselt) teata(tekst, () => { kiri = null; sea(x, enne, '', true); }); }
+  catch { x.staatus = enne; kiri = null; joonista(); teata('Salvestamine ei õnnestunud. Proovi uuesti.'); } finally { tood.delete(x.id); }
+}
+/* ---------- kirjad ---------- */
+const allkiri = () => [SE.allkiri || 'Remi', mina.tel && `Tel ${mina.tel}`].filter(Boolean).join('\n'), EI = '\n\nKui see teid ei huvita, vastake „ei“ ja ma rohkem ei kirjuta.\n\n';
+const lyhi = a => ({ vedu: a.kust ? `vedu ${a.kust} – ${a.kuhu}` : 'vedu', shorts: 'shortsid', toode: 'tootevideo', kinnisvara: 'kinnisvaravideo' })[a.teenus];
+const TEKST = {
+  vastu: x => { const a = x.andmed; return x.liik === 'tellimus' ? `Tere, ${a.nimi}!\n\nSain sinu soovi kätte (${lyhi(a)}). Ok, teen ära.${a.millal ? `\nAeg: ${a.millal}` : ''}${a.hind ? `\nHind: ${a.hind}` : ''}\n\n${allkiri()}`
+    : a.tyyp === 'asendus' ? `Tere!\n\nNägin, et otsite praegu juhti (${a.roll}). Püsivat tööd ma ei otsi, aga saan tulla asendama üksikuteks päevadeks või teha üksikuid otsi, kui teil juhte puudu on. Mul on B- ja BE-kategooria.\n\nKui saadate päeva või koorma ja hinna, vastan kohe.${EI}${allkiri()}`
+      : `Tere!\n\nNägin teie kuulutust „${a.pealkiri}“ ja sooviksin selle töö teha. Mul on B- ja BE-kategooria.\n\n${allkiri()}`; },
+  ei: x => `Tere, ${x.andmed.nimi}!\n\nAitäh, et kirjutasid. Seda tööd ma kahjuks teha ei saa.\n\n${allkiri()}`, paku: x => `${x.andmed.kiri}${EI}${allkiri()}` };
+function saatmine(k, tekst, teema) {
+  k = (k || '').trim(); const t = encodeURIComponent(tekst), s = encodeURIComponent(teema);
+  if (k.includes('@')) return [['Ava kiri', matchMedia('(pointer: coarse)').matches ? `mailto:${k}?subject=${s}&body=${t}` : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(k)}&su=${s}&body=${t}`]];
+  let nr = k.replace(/[^\d+]/g, ''); if (nr.replace(/\D/g, '').length < 7) return []; if (nr.startsWith('00')) nr = '+' + nr.slice(2); if (!nr.startsWith('+')) nr = nr.startsWith('372') && nr.length > 9 ? '+' + nr : '+372' + nr;
+  return [['Saada SMS', `sms:${nr}?&body=${t}`], ['WhatsApp', `https://wa.me/${nr.slice(1)}?text=${t}`], ['Helista', `tel:${nr}`]];
+}
+async function kopeeri(b, t) { let ok = true; try { await navigator.clipboard.writeText(t); } catch { const a = el('textarea', { value: t }); a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } const v = b.dataset.t || (b.dataset.t = b.textContent); b.textContent = ok ? 'Kopeeritud ✓' : 'Ei õnnestunud'; setTimeout(() => b.textContent = v, 1500); return ok; }
+const nupp = (t, c, f) => el('button', { type: 'button', className: 'n ' + c, textContent: t, onclick: f }), link = (t, u, c = '') => el('a', { className: 'n ' + c, href: u, target: /^https?:/.test(u) ? '_blank' : '', rel: 'noopener', textContent: t });
+function kirjaVaade() {
+  const { x, tyyp } = kiri, a = x.andmed, kont = a.kontakt || a.email, ala = el('textarea', { value: kiri.tekst ?? TEKST[tyyp](x), ariaLabel: 'Sõnum' }), read = el('div', { className: 'rida' });
+  const korgus = () => { ala.style.height = 'auto'; ala.style.height = Math.min(ala.scrollHeight + 4, innerHeight * .5) + 'px'; };
+  const uuenda = () => { kiri.tekst = ala.value; const S = saatmine(kont, ala.value, a.teema || (tyyp === 'paku' || a.tyyp === 'asendus' ? 'Asendus ja üksikud veootsad' : 'Sinu soov')); read.replaceChildren(...(S.length ? S.map(([n, u], i) => link(n, u, i ? '' : 'go')) : a.link ? [link(`Ava ${a.allikas}`, a.link, 'go')] : []), nupp('Kopeeri tekst', '', e => kopeeri(e.target, ala.value))); };
+  ala.oninput = () => { uuenda(); korgus(); }; uuenda(); requestAnimationFrame(korgus);
+  const pea = { vastu: a.tyyp === 'asendus' ? 'Paku ennast asendajaks' : 'Võtad vastu', ei: 'Ütled ära', paku: 'Kiri on valmis' }[tyyp];
+  const tehtud = () => { const s = { vastu: 'vastu', ei: 'ei', paku: 'saadetud' }[tyyp], m = { vastu: a.tyyp === 'asendus' ? 'Lisatud: Minu tööd' : 'Töö on sinu', ei: 'Öeldud ära', paku: 'Märgitud saadetuks' }[tyyp]; kiri = null; valitud = null; if (tyyp === 'vastu') vaade = 'minu'; scrollTo(0, 0); sea(x, s, m); };
+  return [el('div', { className: 'pea' }, el('h1', { textContent: pea })), el('div', { className: 'kaart' }, el('div', {}, el('p', { className: 'nimi', textContent: pealk(x) }), el('p', { className: 'vaike', textContent: kont || `Kontakti kuulutuses pole. Ava ${a.allikas} ja vasta seal.` })),
+    el('p', { textContent: '1. Loe kiri üle ja muuda, kui vaja.' }), ala, el('p', { textContent: kont ? '2. Saada see ära.' : '2. Kopeeri tekst ja kleebi kuulutuse lehel.' }), read, el('p', { textContent: '3. Kui saatsid, vajuta siia.' }), nupp('Saatsin ära', 'vota', tehtud), nupp('Tagasi, ma ei saatnud', 'vaikne', () => { kiri = null; joonista(); }))];
+}
+/* ---------- kaardid ---------- */
+function kaart(x, nupud) {
+  const a = x.andmed, tee = a.kust && a.kuhu ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.kust)}&destination=${encodeURIComponent(a.kuhu)}` : '';
+  const d = [['Kust', a.kust], ['Kuhu', a.kuhu], ['Millal', a.millal], ['Kaal', a.kaal], ['Hind', a.hind], ['Koht', a.koht], ['Palk seal', a.tasu], ['Tähtaeg', kpv(a.lopp)], ['Kontakt', a.kontakt], ['E-post', a.email], ['Telefon', a.telefon]].filter(r => r[1]);
+  return el('article', { className: 'kaart' }, el('div', { className: 'ylal' }, el('span', { className: `silt ${a.teenus}`, textContent: a.tyyp === 'asendus' ? 'Asendus' : a.tyyp === 'hange' ? 'Üksik ots' : a.pikk ? 'Pikad otsad' : NIMED[a.teenus] }), a.kohe && el('span', { className: 'silt kohe', textContent: 'Vaja kohe' }), x.liik !== 'paku' && el('span', { className: 'aeg', textContent: x.liik === 'leid' ? `${a.allikas}, ${aeg(x.loodud)}` : aeg(x.loodud) })),
+    el('div', {}, el('p', { className: 'nimi', textContent: pealk(x) }), a.roll && el('p', { textContent: `Otsib praegu: ${a.roll}${a.mitu > 1 ? ` (${a.mitu} kuulutust)` : ''}` })), (a.mida || a.miks) && el('p', { className: 'tekst' + (x.liik === 'leid' ? ' luhike' : ''), textContent: a.mida || a.miks }),
+    d.length ? el('dl', {}, d.map(r => [el('dt', { textContent: r[0] }), el('dd', { textContent: r[1] })])) : null, el('div', { className: 'rida', style: 'gap:6px 20px' }, tee && el('a', { className: 'link', href: tee, target: '_blank', rel: 'noopener', textContent: 'Vaata teekonda kaardil' }), a.link && x.liik === 'leid' && el('a', { className: 'link', href: a.link, target: '_blank', rel: 'noopener', textContent: 'Vaata kuulutust' })), nupud);
+}
+const tyhi = (p, t) => el('div', { className: 'kaart tyhi' }, el('b', { textContent: p }), el('p', { textContent: t }));
+const ava = (x, tyyp) => { kiri = { x, tyyp }; joonista(); scrollTo(0, 0); };
+const TELLI = new URL('../telli/', location.href).href;
+function sammud() {
+  const S = [['Kirjuta oma telefoninumber', !!mina.tel, () => { const i = el('input', { type: 'tel', autocomplete: 'tel', inputMode: 'tel', placeholder: '5123 4567', ariaLabel: 'Sinu telefoninumber', value: mina.tel }); return [el('p', { className: 'vaike', textContent: 'See läheb iga kirja lõppu, et sulle saaks helistada.' }), i, nupp('Salvesta', 'go', () => { if (i.value.replace(/\D/g, '').length < 7) return teata('Number on liiga lühike'); mina.tel = i.value.trim(); hoid.pane('mina', mina); joonista(); })]; }],
+    ['Lae äpp telefoni', APINA || mina.laetud, () => { if (IOS && !location.hash) history.replaceState(null, '', '#v=' + VOTI); return [...(paigaldus ? [el('p', { className: 'vaike', textContent: 'Äpp tuleb avaekraanile oma ikooniga.' }), nupp('Lae alla', 'go', async () => { const p = paigaldus; paigaldus = null; p.prompt(); await p.userChoice; joonista(); })]
+      : IOS ? [el('p', { textContent: '1. Vajuta Safaris all jagamise nuppu (ruut noolega üles).' }), el('p', { textContent: '2. Vali „Lisa avakuvale“ ja vajuta „Lisa“.' }), el('p', { className: 'vaike', textContent: 'Kui jagamise nuppu ei ole, ava see leht Safaris.' })]
+        : ANDROID ? [el('p', { textContent: '1. Vajuta Chrome\'is üleval paremal kolme punkti.' }), el('p', { textContent: '2. Vali „Lisa avakuvale“ või „Installi rakendus“.' })] : [el('p', { textContent: 'Ava oma salalink telefonis. Sealt saad äpi avaekraanile panna.' })]), nupp('Äpp on telefonis', 'vaikne', () => { mina.laetud = true; hoid.pane('mina', mina); joonista(); })]; }],
+    ['Pane teavitused tööle', mina.teavitus, () => [el('p', { className: 'vaike', textContent: 'Lae telefoni tasuta äpp ntfy. Vajuta siis „Telli teated“ ja luba teavitused. Vali proovimiseks „Saada prooviteade“.' }), el('div', { className: 'rida' }, link('Android', 'https://play.google.com/store/apps/details?id=io.heckel.ntfy'), link('iPhone', 'https://apps.apple.com/us/app/ntfy/id1625396347')), SE.ntfy ? el('div', { className: 'rida' }, link('Telli teated', `https://ntfy.sh/${SE.ntfy}`, 'go'), nupp('Saada prooviteade', '', async e => { try { await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: SE.ntfy, title: 'Teavitused töötavad', message: 'Siia tuleb teade, kui keegi sind vajab.' }) }); teata('Prooviteade saadetud'); } catch { teata('Ei õnnestunud, proovi uuesti'); } })) : null, SE.ntfy && el('p', { className: 'vaike', textContent: `Kui küsitakse teema nime: ${SE.ntfy}` }), nupp('Sain prooviteate kätte', 'vaikne', () => { mina.teavitus = true; hoid.pane('mina', mina); joonista(); })]],
+    ['Jaga oma tellimislinki', mina.jagatud, () => [el('p', { className: 'vaike', textContent: 'Siit tulevad sinu päris kliendid. Pane reklaamtekst Facebooki veo- ja kolimisgruppidesse, linnaosa gruppidesse ja pikkade otsade jaoks välismaal elavate eestlaste gruppidesse. Kes lingi täidab, tuleb kohe siia.' }), el('div', { className: 'rida' }, nupp('Reklaam: Eesti', '', e => kopeeri(e.target, `Vajad midagi viia või tuua?\n\nTeen üksikuid veootsi B- ja BE-kategooriaga: mööbel, materjalid, pakid ja haagisega veod.\n\nKirjuta siia, mida, kust ja kuhu, ning palju pakud. Vastan ise:\n${TELLI}?t=vedu`)), nupp('Reklaam: välismaa', '', e => kopeeri(e.target, `Kas sul on vaja midagi Eestist välismaale viia või sealt Eestisse tuua?\n\nVõtan pikki otsi mõlemas suunas. Sobivad ka väikesed koormad, mille jaoks kolimisfirma autot ei saada.\n\nKirjuta siia, mida, kust ja kuhu, ning palju pakud. Vastan ise:\n${TELLI}?t=vedu`))), el('div', { className: 'rida' }, nupp('Kopeeri link', 'go', async e => { if (await kopeeri(e.target, TELLI)) { mina.jagatud = true; hoid.pane('mina', mina); setTimeout(joonista, 1600); } }), link('Vaata lehte', TELLI))]]];
+  const tehtud = S.filter(s => s[1]).length, esimene = S.findIndex(s => !s[1]);
+  return { tehtud, kokku: S.length, vaade: el('ol', { className: 'sammud' }, S.map(([n, ok, f], i) => el('li', { className: ok ? 'tehtud' : '' }, el('span', { className: 'nr', textContent: ok ? '✓' : i + 1 }), el('b', { textContent: n }), !ok && (i === esimene || vaade === 'veel') ? el('div', { className: 'sisu' }, f()) : null))) };
+}
+const BORSID = [['Clicktrans', 'Kõige suurem kaubikute veosebörs, üle Euroopa. Autod, mööbel, tehnika, paadid. Tee vedaja konto, pane filtrisse Eesti ja salvesta filter. Maksad ainult saadud töö eest.', 'https://clicktrans.eu/search-deliveries/'], ['Hange.ee', 'Eesti eratellimused. Pakkuda saab firma kontoga.', 'https://www.hange.ee/hanked/?filter=all-active'], ['GoWorkaBit', 'Tööampsud päevaks või nädalaks, ka autojuhile. Tee konto ja vali valdkond „Logistika, ladu, autojuht“.', 'https://my.goworkabit.com/'], ['Cargopedia', 'Eestikeelne veosebörs, ka kaubikutele.', 'https://www.cargopedia.ee/'], ['Shiply', 'Autod, paadid, mööbel. Peamiselt Suurbritannia, osa otsi üle Euroopa.', 'https://www.shiply.com/search']];
+function joonista() {
+  const S = $('sisu'), U = uued(), T = U.filter(x => x.liik === 'tellimus').length; document.title = T ? `(${T}) Tööd` : 'Tööd';
+  document.querySelectorAll('nav button').forEach(b => { const v = b.dataset.v; b.setAttribute('aria-current', v === vaade ? 'page' : 'false'); b.querySelector('i')?.remove(); if (v === 'uued' && T) b.append(el('i', { textContent: T })); }); document.querySelector('nav').hidden = !VOTI;
+  const teade = viga ? el('p', { className: 'viga', role: 'alert', textContent: viga }) : null;
+  if (!VOTI) { const i = el('input', { placeholder: 'Kleebi link siia', ariaLabel: 'Salalink või võti' }); return S.replaceChildren(el('div', { className: 'pea' }, el('h1', { textContent: 'Tööd' })), ...[teade].filter(Boolean), el('form', { className: 'kaart', onsubmit: e => { e.preventDefault(); const v = i.value.trim().replace(/^.*v=/, ''); if (v.length > 15) { VOTI = v; hoid.pane('voti', v); viga = ''; lae(); } else teata('See ei ole õige link'); } }, el('p', { textContent: 'Ava äpp oma salalingist. Kui sul on link olemas, kleebi see siia.' }), i, el('button', { className: 'n go', textContent: 'Ava' }))); }
+  if (kiri) return S.replaceChildren(...kirjaVaade());
+  if (!laetud) return S.replaceChildren(teade || el('p', { className: 'vaike', textContent: 'Laen…' }));
+  const osa = [], pea = (t, p) => osa.push(el('div', { className: 'pea' }, el('h1', { textContent: t }), p && el('span', { className: 'aeg', textContent: p })));
+  if (vaade === 'uued') {
+    pea(T ? (T === 1 ? '1 soovija ootab sind' : `${T} soovijat ootab sind`) : 'Uued', `uuendatud ${new Date(uuendatud).toLocaleTimeString('et-EE', { hour: '2-digit', minute: '2-digit' })}`);
+    const sm = sammud(); if (sm.tehtud < sm.kokku) osa.push(el('section', { className: 'kaart', style: 'margin-bottom:16px' }, el('b', { textContent: `Alusta siit: ${sm.tehtud} / ${sm.kokku} tehtud` }), sm.vaade));
+    osa.push(el('div', { className: 'kiibid', role: 'group', ariaLabel: 'Filter' }, Object.entries(liigid).map(([k, [n, f]]) => { const b = el('button', { type: 'button', textContent: `${n} ${U.filter(f).length}`, onclick: () => { filter = k; valitud = null; joonista(); } }); b.setAttribute('aria-pressed', filter === k); return b; })));
+    const F = U.filter(liigid[filter][1]), x = F.find(y => y.id === valitud) || F[0];
+    if (x) { const as = x.andmed.tyyp === 'asendus'; osa.push(kaart(x, el('div', { className: 'nupud' }, nupp(as ? 'Ei huvita' : 'Ei võta', '', () => { valitud = null; x.liik === 'tellimus' ? ava(x, 'ei') : sea(x, 'ei', 'Peidetud'); }), nupp(as ? 'Paku ennast' : 'Võtan vastu', 'go', () => ava(x, 'vastu')))));
+      const J = F.filter(y => y !== x); if (J.length) osa.push(el('h2', { textContent: 'Järgmised' }), ...J.map(y => el('button', { type: 'button', className: 'jarg', onclick: () => { valitud = y.id; joonista(); document.querySelector('article').scrollIntoView({ block: 'center' }); } }, el('b', { textContent: pealk(y) }), el('span', { textContent: aeg(y.loodud) }), el('span', { textContent: y.liik === 'tellimus' ? NIMED[y.andmed.teenus] : [y.andmed.tyyp === 'asendus' ? 'Asendus' : 'Üksik ots', y.andmed.koht].filter(Boolean).join(', ') })))); }
+    else osa.push({ soov: () => tyhi('Ühtegi soovi pole ootel', 'Soovid tulevad siia, kui keegi täidab sinu tellimislehe. Mida rohkem linki jagad, seda rohkem neid tuleb.'), ots: () => tyhi('Praegu pole ühtegi üksikut otsa', 'Kontrollin hange.ee-d ja soov.ee-d iga tund. Rohkem koormaid leiad kohe seadete alt veosebörsidest.') }[filter]?.() || tyhi('Kõik on läbi vaadatud', 'Uued tulevad siia ise. Vahepeal paku ennast ise: vaata „Firmad“.'));
+  } else if (vaade === 'firmad') {
+    const P = K.filter(x => x.liik === 'paku' && x.staatus === 'uus').sort((a, b) => a.andmed.jrk - b.andmed.jrk), n = K.filter(x => x.liik === 'paku' && x.staatus === 'saadetud').length, on = (x, f = filter) => f === 'vedu' ? x.andmed.teenus === 'vedu' && !x.andmed.pikk : f === 'pikk' ? !!x.andmed.pikk : f === 'video' ? x.andmed.teenus !== 'vedu' : true;
+    pea('Paku firmadele', n ? `${n} saadetud` : ''); osa.push(el('p', { className: 'vaike', style: 'margin:-6px 0 14px', textContent: 'Nendel firmadel võib sind vaja minna. Kiri on igaühele valmis.' }), el('div', { className: 'kiibid' }, [['koik', 'Kõik'], ['pikk', 'Pikad otsad'], ['vedu', 'Vedu Eestis'], ['video', 'Videod']].map(([k, t]) => { const c = P.filter(x => on(x, k)).length; const b = el('button', { type: 'button', textContent: `${t} ${c}`, onclick: () => { filter = k; joonista(); } }); b.setAttribute('aria-pressed', filter === k); return b; })));
+    osa.push(...P.filter(x => on(x)).map(x => kaart(x, el('div', { className: 'nupud' }, nupp('Ei huvita', '', () => sea(x, 'ei', 'Peidetud')), nupp('Vaata kirja', 'go', () => ava(x, 'paku')))))); if (!P.filter(x => on(x)).length) osa.push(tyhi('Kõik firmad on läbi käidud', 'Kirjuta mulle, siis otsin uusi.'));
+  } else if (vaade === 'minu') {
+    const V = K.filter(x => x.liik !== 'paku' && x.staatus === 'vastu').sort((a, b) => new Date(b.loodud) - new Date(a.loodud)), n = K.filter(x => x.staatus === 'tehtud').length; pea('Minu tööd', n ? `${n} tehtud` : '');
+    osa.push(...V.map(x => kaart(x, el('div', { className: 'nupud' }, nupp('Kirjuta', '', () => ava(x, 'vastu')), nupp(x.andmed.tyyp === 'asendus' ? 'Lõpeta' : 'Töö tehtud', 'go', () => sea(x, 'tehtud', 'Märgitud tehtuks')))))); if (!V.length) osa.push(tyhi('Siin pole veel ühtegi tööd', 'Kui võtad midagi vastu, tuleb see siia.'));
+  } else {
+    pea('Seaded'); const sm = sammud(); osa.push(el('section', { className: 'kaart' }, sm.vaade, sm.tehtud ? nupp('Muuda neid uuesti', 'vaikne', () => { Object.assign(mina, { tel: '', teavitus: false, jagatud: false, laetud: false }); hoid.pane('mina', mina); joonista(); }) : null), el('h2', { textContent: 'Kust leiad koormaid ise' }),
+      ...BORSID.map(([n, t, u]) => el('div', { className: 'kaart' }, el('p', { className: 'nimi', textContent: n }), el('p', { textContent: t }), link(`Ava ${n}`, u))), el('h2', { textContent: 'Pea meeles' }), el('div', { className: 'kaart' }, el('p', { textContent: 'Ära maksa kunagi ette, et tööd saada, ja ära saada kellelegi oma pangaandmeid ega dokumendi pilti.' }), el('p', { textContent: 'Välisveol raha eest on üle 2,5 t täismassiga autol või autorongil vaja ühenduse tegevusluba, Eesti sees üle 3,5 t. Sõiduautol koos kuni 3,5 t haagisega on Eesti sees erand. Kontrolli Transpordiametist üle.' })));
+  }
+  S.replaceChildren(...[teade, ...osa].filter(Boolean));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { vaade = b.dataset.v; kiri = null; valitud = null; filter = 'koik'; $('teade').hidden = true; joonista(); scrollTo(0, 0); });
+joonista(); lae(); setInterval(() => { if (!document.hidden) lae(); }, 30000); document.addEventListener('visibilitychange', () => { if (!document.hidden) lae(); }); addEventListener('online', lae); addEventListener('offline', lae);
+</script>
+</body>
+</html>

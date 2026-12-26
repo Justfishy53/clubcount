@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telli vedu või video</title>
+<meta name="description" content="Vedu B- ja BE-kategooriaga, shortsid ning videod toodetele ja kinnisvarale. Kirjuta, mida vajad, ja saad vastuse.">
+<meta name="theme-color" content="#eef1f0">
+<link rel="icon" href="../too/ikoon-192.png">
+<style>
+:root { --bg: #eef1f0; --surface: #fff; --fg: #14201c; --muted: #51605a; --line: #cfd8d4; --go: #0c6b43; --go-fg: #fff; --go-soft: #dcefe5; --err: #b3261e; --err-soft: #fbe6e4;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101614; --surface: #1a2320; --fg: #e8eeeb; --muted: #a0b0a9; --line: #34423c; --go: #5fd19b; --go-fg: #06281a; --go-soft: #17372a; --err: #ff9d94; --err-soft: #3b1c19; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--font); }
+main { max-width: 620px; margin: 0 auto; padding: 40px 18px calc(48px + env(safe-area-inset-bottom)); }
+h1 { font-size: clamp(32px, 8vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 28px; font-size: 18px; max-width: 46ch; }
+fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+legend, .silt { font-weight: 650; margin-bottom: 8px; padding: 0; display: block; }
+.valik { display: grid; gap: 10px; }
+.valik label { display: grid; grid-template-columns: 24px 1fr; gap: 2px 12px; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; }
+.valik input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--go); grid-row: span 2; }
+.valik b { font-weight: 650; }
+.valik span { color: var(--muted); font-size: 15px; }
+.valik label:has(:checked) { border-color: var(--go); background: var(--go-soft); }
+.v { margin-bottom: 18px; }
+.kaks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+input[type=text], textarea { width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+textarea { min-height: 116px; resize: vertical; }
+.abi { color: var(--muted); font-size: 14px; margin-top: 5px; }
+button { font: 650 18px/1.2 var(--font); width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: var(--go); color: var(--go-fg); cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.viga { background: var(--err-soft); color: var(--err); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; font-weight: 600; }
+.jalus { color: var(--muted); font-size: 14px; margin-top: 26px; }
+.mesi { position: absolute; left: -9999px; }
+[hidden] { display: none !important; }
+#aitah { padding-top: 10vh; }
+@media (max-width: 440px) { .kaks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <form id="vorm" novalidate>
+    <h1>Mida sul vaja on?</h1>
+    <p class="sub">Vali teenus ja kirjuta paari lausega. Vaatan soovi ise üle ja vastan sulle, kas saan selle ära teha.</p>
+    <fieldset><legend>Teenus</legend><div class="valik">
+      <label><input type="radio" name="teenus" value="vedu"><b>Vedu või kuller</b><span>Kaup, materjalid, mööbel ja pakid Eestis ja välismaal. B- ja BE-kategooria</span></label>
+      <label><input type="radio" name="teenus" value="shorts"><b>Shortsid</b><span>Lühikesed püstvideod TikToki, Reelsi ja YouTube'i jaoks</span></label>
+      <label><input type="radio" name="teenus" value="toode"><b>Video tootele</b><span>E-poe, reklaami või sotsiaalmeedia jaoks</span></label>
+      <label><input type="radio" name="teenus" value="kinnisvara"><b>Video kinnisvarale</b><span>Videotuur objekti fotode põhjal</span></label>
+    </div></fieldset>
+    <div id="ulejaanud" hidden>
+      <div class="kaks" id="tee"><div class="v"><label class="silt" for="kust">Kust</label><input type="text" id="kust" maxlength="150" autocomplete="off"></div>
+        <div class="v"><label class="silt" for="kuhu">Kuhu</label><input type="text" id="kuhu" maxlength="150" autocomplete="off"></div></div>
+      <div class="v"><label class="silt" for="mida" id="midaSilt">Mida on vaja</label><textarea id="mida" maxlength="1500"></textarea><div class="abi" id="midaAbi"></div></div>
+      <div class="kaks" id="koorem"><div class="v"><label class="silt" for="kaal">Kaal ja mõõdud</label><input type="text" id="kaal" maxlength="100" placeholder="Näiteks 90 kg, 2 × 1 m" autocomplete="off"></div>
+        <div class="v"><label class="silt" for="hind">Palju pakud</label><input type="text" id="hind" maxlength="60" placeholder="Näiteks 60 €" autocomplete="off"></div></div>
+      <div class="v"><label class="silt" for="millal">Millal</label><input type="text" id="millal" maxlength="100" placeholder="Näiteks reedel pärast lõunat" autocomplete="off"></div>
+      <div class="kaks"><div class="v"><label class="silt" for="nimi">Sinu nimi</label><input type="text" id="nimi" maxlength="80" autocomplete="name"></div>
+        <div class="v"><label class="silt" for="kontakt">Telefon või e-post</label><input type="text" id="kontakt" maxlength="120" autocomplete="tel"></div></div>
+      <div class="mesi" aria-hidden="true"><label>Jäta tühjaks <input type="text" id="veeb" tabindex="-1" autocomplete="off"></label></div>
+      <p class="viga" id="viga" role="alert" hidden></p>
+      <button id="saada">Saada soov</button>
+      <p class="jalus">Teenust pakub Mihkelson OÜ. Kasutan sinu andmeid ainult sellele soovile vastamiseks ja töö tegemiseks ning kustutan need hiljemalt 6 kuu pärast.</p>
+    </div>
+  </form>
+  <div id="aitah" hidden><h1 tabindex="-1">Soov on käes</h1><p class="sub" id="aitahTekst"></p><button id="uuesti">Saada veel üks soov</button></div>
+</main>
+<script>
+const PILV = { url: 'https://ulwaucpgajoevczamgmi.supabase.co', key: 'sb_publishable_YQ6Yyn2uiPG275Gt3dJzvQ_zHy0g5xT' };
+const BAAS = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? location.origin : PILV.url, $ = id => document.getElementById(id);
+const ABI = { vedu: ['Mida vedada', 'Kirjuta, mis asi see on ja kas peale- või mahalaadimisel on abi vaja.'], shorts: ['Mida on vaja', 'Millest videod räägivad ja mitut vaja on? Kui sul on kanali link, lisa see.'], toode: ['Mis toode see on', 'Lisa toote link, kui see on olemas.'], kinnisvara: ['Mis objekt see on', 'Lisa kuulutuse link, kui see on olemas.'] };
+const teenus = () => (document.querySelector('[name=teenus]:checked') || {}).value;
+function uuenda() { const t = teenus(); $('ulejaanud').hidden = !t; if (!t) return; $('tee').hidden = $('koorem').hidden = t !== 'vedu'; $('midaSilt').textContent = ABI[t][0]; $('midaAbi').textContent = ABI[t][1]; }
+document.querySelectorAll('[name=teenus]').forEach(r => r.onchange = uuenda);
+/* Otselink ühele teenusele: telli/?t=shorts */
+const t0 = new URLSearchParams(location.search).get('t'); if (ABI[t0]) document.querySelector(`[value=${t0}]`).checked = true; uuenda();
+const viga = (tekst, vali) => { $('viga').textContent = tekst; $('viga').hidden = !tekst; if (vali) $(vali).focus(); };
+$('vorm').onsubmit = async e => {
+  e.preventDefault(); viga(''); const v = id => $(id).value.trim(), t = teenus(), k = v('kontakt');
+  if (t === 'vedu' && !v('kust')) return viga('Kirjuta, kust asi peale võtta.', 'kust');
+  if (t === 'vedu' && !v('kuhu')) return viga('Kirjuta, kuhu see viia.', 'kuhu');
+  if (v('mida').length < 5) return viga('Kirjuta lühidalt, mida vaja on.', 'mida');
+  if (!v('nimi')) return viga('Kirjuta oma nimi.', 'nimi');
+  if (!/^\S+@\S+\.\S{2,}$/.test(k) && k.replace(/\D/g, '').length < 7) return viga('Kirjuta telefoninumber või e-posti aadress, et saaksin vastata.', 'kontakt');
+  const p = { teenus: t, mida: v('mida'), millal: v('millal'), nimi: v('nimi'), kontakt: k, veeb: v('veeb') }; if (t === 'vedu') { p.kust = v('kust'); p.kuhu = v('kuhu'); p.kaal = v('kaal'); p.hind = v('hind'); }
+  $('saada').disabled = true; $('saada').textContent = 'Saadan…';
+  let vastus = ''; try { const r = await fetch(`${BAAS}/rest/v1/rpc/too_telli`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PILV.key }, body: JSON.stringify({ p }) }); vastus = r.ok ? await r.json() : ''; } catch {}
+  $('saada').disabled = false; $('saada').textContent = 'Saada soov';
+  if (vastus !== 'ok') return viga(vastus === 'palju' ? 'Praegu tuleb soove liiga palju korraga. Proovi tunni aja pärast uuesti.' : 'Soovi saatmine ei õnnestunud. Kontrolli internetti ja proovi uuesti, tekst jäi alles.');
+  $('aitahTekst').textContent = `Aitäh, ${p.nimi}! Vastan sulle siia: ${p.kontakt}.`; $('vorm').hidden = true; $('aitah').hidden = false; scrollTo(0, 0); $('aitah').querySelector('h1').focus();
+};
+$('uuesti').onclick = () => { for (const i of ['kust', 'kuhu', 'mida', 'millal', 'kaal', 'hind']) $(i).value = ''; $('aitah').hidden = true; $('vorm').hidden = false; scrollTo(0, 0); };
+</script>
+</body>
+</html>
