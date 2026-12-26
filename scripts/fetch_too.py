@@ -149,7 +149,7 @@ def asendused():
         # avalikku faili ainult firma üldaadress, mitte töötaja isiklik e-post
         meil = next((z["email"] for z in L if re.match(r"(info|office|transport|sales|tellimi|kontakt|hello|logistika|kuller|myyk|muuk|too|cv|personal|hr)[\w.-]*@(?!gmail|yahoo|hotmail|mail\.ee)", z["email"])), "") or next((e for f, e in KONTAKT.items() if f in v), "")
         kohe = any(re.search(r"alustamine kohe|kohe tööle|asap", z["sisu"][:900], re.I) for z in L)
-        leiud.append(dict(id="as:" + re.sub(r"\W+", "-", v)[:50], teenus="vedu", tyyp="asendus", allikas="cv.ee" if "cv.ee" in k["link"] else "CV Keskus", pealkiri=k["firma"], roll=k["nimi"], mida=re.sub(r"^.{0,220}?(?:aegub \d+ päeva? ?\w* pärast\.?|Leidsid aegunud tööpakkumise\?)\s*", "", k["sisu"].replace("Alustamine kohe. ", "", 1))[:420].rsplit(" ", 1)[0] + "…",
+        leiud.append(dict(id="as:" + re.sub(r"\W+", "-", v)[:50], teenus="vedu", tyyp="asendus", allikas="cv.ee" if "cv.ee" in k["link"] else "CV Keskus", pealkiri=k["firma"], roll=k["nimi"], mida=re.sub(r"^.{0,220}?(?:aegub \d+ päeva? ?\w* pärast\.?|Leidsid aegunud tööpakkumise\?)\s*", "", re.sub(r"^.{0,500}?Jaga X-is\s*(?:Töö kirjeldus\s*)?", "", k["sisu"].replace("Alustamine kohe. ", "", 1)))[:420].rsplit(" ", 1)[0] + "…",
                           koht=", ".join(kohad[:3]), tasu=k["tasu"], kohe=kohe, pikk=any(re.search(r"rahvusvahel|välisma|euroopa|soome|rootsi|saksama", z["nimi"] + z["sisu"][:900], re.I) for z in L), mitu=len(L), email=meil, link=k["link"], leitud=k["kuup"] + "T08:00:00+02:00"))
     return leiud
 
