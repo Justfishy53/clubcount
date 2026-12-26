@@ -1,6 +1,23 @@
 {
  "leiud": [
   {
+   "id": "as:eesti-post-omniva",
+   "teenus": "vedu",
+   "tyyp": "asendus",
+   "allikas": "CV Keskus",
+   "pealkiri": "Eesti Post AS / Omniva",
+   "roll": "Postikuller (Tallinn)",
+   "mida": "Ära jäta seda võimalust kasutamata! Anna tööandjale teada, et oled huvitatud. Tööpakkumised avaldatakse tööpakkujate poolt. Neid ei tõlgita ega toimetata. Soovin kandideerida Soovin kandideerida Info Kuulutus sisestati 26.12.2026 Aegub 31.12.2026 Asukoht Tallinn, Harjumaa Brutopalk Alates 1105 €/kuus Töö tüüp täistööaeg Lisainfo palgatöötaja Valdkond Transport / Logistika Tööpakkumise number: 1071977 Ära jäta seda…",
+   "koht": "Tallinn, Harjumaa, Rakvere",
+   "tasu": "1105 € kuus",
+   "kohe": false,
+   "pikk": false,
+   "mitu": 3,
+   "email": "info@omniva.ee",
+   "link": "https://www.cvkeskus.ee/postikuller-tallinn-tallinnas-eesti-post-as-omniva-1071977",
+   "leitud": "2026-12-26T08:00:00+02:00"
+  },
+  {
    "id": "as:strongway",
    "teenus": "vedu",
    "tyyp": "asendus",
@@ -33,23 +50,6 @@
    "email": "",
    "link": "https://www.cv.ee/et/vacancy/1694014",
    "leitud": "2026-12-23T08:00:00+02:00"
-  },
-  {
-   "id": "as:eesti-post-omniva",
-   "teenus": "vedu",
-   "tyyp": "asendus",
-   "allikas": "CV Keskus",
-   "pealkiri": "Eesti Post AS / Omniva",
-   "roll": "Postikuller (Rakvere)",
-   "mida": "Ära jäta seda võimalust kasutamata! Anna tööandjale teada, et oled huvitatud. Tööpakkumised avaldatakse tööpakkujate poolt. Neid ei tõlgita ega toimetata. Soovin kandideerida Soovin kandideerida Info Kuulutus sisestati 22.12.2026 Aegub 31.12.2026 Asukoht Rakvere, Lääne-Virumaa Brutopalk Alates 1105 €/kuus Töö tüüp täistööaeg Lisainfo palgatöötaja Valdkond Transport / Logistika Tööpakkumise number: 1071508 Ära jäta…",
-   "koht": "Rakvere, Lääne-Virumaa, Haapsalu",
-   "tasu": "1105 € kuus",
-   "kohe": false,
-   "pikk": false,
-   "mitu": 3,
-   "email": "info@omniva.ee",
-   "link": "https://www.cvkeskus.ee/postikuller-rakvere-rakveres-eesti-post-as-omniva-1071508",
-   "leitud": "2026-12-22T08:00:00+02:00"
   },
   {
    "id": "as:rimi-eesti-food",
