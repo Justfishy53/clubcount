@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T12:51+02:00",
+  "updated": "2026-12-28T14:42+02:00",
   "count": 14,
   "events": [
     {
@@ -41,7 +41,7 @@
       "location": "",
       "url": "https://www.d-3.ee/events/frat-nye-2/",
       "source": "d-3.ee",
-      "price": 20,
+      "price": 25,
       "tiers": [
         {
           "l": "Super Early Bird",
@@ -56,6 +56,11 @@
         {
           "l": "Regular Bird",
           "p": 20,
+          "out": true
+        },
+        {
+          "l": "Late Bird",
+          "p": 25,
           "out": false
         },
         {
