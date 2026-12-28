@@ -222,23 +222,6 @@
    "leitud": "2026-12-03T08:00:00+02:00"
   },
   {
-   "id": "as:ou",
-   "teenus": "vedu",
-   "tyyp": "asendus",
-   "allikas": "CV Keskus",
-   "pealkiri": "Ou",
-   "roll": "Autojuht-kuller",
-   "mida": " CVKeskus.ee klient 1500 - 1700 €/kuus Bruto Leidsid aegunud tööpakkumise Uued tööpakkumised on Sind ootamas! Leidsid aegunud tööpakkumise Uued tööpakkumised on Sind ootamas! Tööpakkumised Töö kirjeldus Otsime oma meeskonda tublisid ja hakkajaid kullereid, kelle tööülesanneteks on kaupade(kodutehnika) sorteerimine ja vedu nii eraisikutele kui ka äriklientidele. Tööpiirkonnaks on Harjumaa Ootused kandidaadile Ootame…",
-   "koht": "Harjumaa",
-   "tasu": "1500–1700 € kuus",
-   "kohe": false,
-   "pikk": false,
-   "mitu": 1,
-   "email": "",
-   "link": "https://www.cvkeskus.ee/autojuht-kuller-tallinnas-so-delivery-ou-1067000",
-   "leitud": "2026-11-27T08:00:00+02:00"
-  },
-  {
    "id": "as:gtw-auto",
    "teenus": "vedu",
    "tyyp": "asendus",
