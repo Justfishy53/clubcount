@@ -1,6 +1,23 @@
 {
  "leiud": [
   {
+   "id": "as:floreana",
+   "teenus": "vedu",
+   "tyyp": "asendus",
+   "allikas": "cv.ee",
+   "pealkiri": "Floreana OÜ",
+   "roll": "Autojuht-kuller",
+   "mida": "Autojuht ja tellimuste komplekteerija lillede hulgilaos Floreana OÜ Tööpäeva alguses toimub saabuva lillekauba vastuvõtmine ja kontrollimine ning klientide tellimuste komplekteerimine. Suur osa komplekteerimisest toimub +5 °C temperatuuriga jaheruumis. Seejärel toimub kaupade laadimine kaubikusse ning tellimuste transport. Tööülesannete hulka kuuluvad ka kaupade mahalaadimine klientide juures ning sõiduki ja…",
+   "koht": "",
+   "tasu": "1500 € kuus",
+   "kohe": false,
+   "pikk": false,
+   "mitu": 1,
+   "email": "",
+   "link": "https://www.cv.ee/et/vacancy/1694752",
+   "leitud": "2026-12-29T08:00:00+02:00"
+  },
+  {
    "id": "hange:148314",
    "teenus": "vedu",
    "tyyp": "hange",
@@ -72,7 +89,7 @@
    "pikk": false,
    "mitu": 2,
    "email": "",
-   "link": "https://www.cv.ee/et/vacancy/1693979",
+   "link": "https://www.cv.ee/et/vacancy/1694014",
    "leitud": "2026-12-23T08:00:00+02:00"
   },
   {
