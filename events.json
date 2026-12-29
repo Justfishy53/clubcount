@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28T14:42+02:00",
-  "count": 14,
+  "updated": "2026-12-29T02:01+02:00",
+  "count": 15,
   "events": [
     {
       "club": "Club Studio",
@@ -70,6 +70,38 @@
         }
       ],
       "id": "7f3790e82877"
+    },
+    {
+      "club": "Club Studio",
+      "title": "All In",
+      "start": "2027-01-02T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/all-in-at-studio-02-01/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "e64383a54d80"
     },
     {
       "club": "D3",
