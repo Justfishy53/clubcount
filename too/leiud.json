@@ -1,6 +1,35 @@
 {
  "leiud": [
   {
+   "id": "hange:148373",
+   "teenus": "vedu",
+   "tyyp": "hange",
+   "allikas": "hange.ee",
+   "pealkiri": "Tallinn → Linnamäe",
+   "mida": "Soojaku transport mõõdud 8,5X3 m kõrgus 4 m kaal 6-7t Tallinnas pealetõstmine keeruline, sest asukoht on kitsas tupiktänav",
+   "koht": "",
+   "lopp": "06.01.2027",
+   "link": "https://www.hange.ee/148373/tallinn-linnamae/",
+   "leitud": "2026-12-30T10:57:32+00:00"
+  },
+  {
+   "id": "as:soo",
+   "teenus": "vedu",
+   "tyyp": "asendus",
+   "allikas": "cv.ee",
+   "pealkiri": "OÜ Soo",
+   "roll": "Autojuht-kuller",
+   "mida": "OÜ Soo Kauba jaotusvedu Viljandi- ja Järvamaa. Tööpäeva algus ja lõpp Viljandis. ET, kõne: C1, kiri: C1, kohustuslik Hea füüsiline vorm ja pingetaluvus. Ettevõte pakub omalt poolt stabiilset töökohta ja korralikke töövahendeid. Kandideerimiseks võtta ühendust telefonil 516 5130 või vil.kullerid@gmail.com. Tähtaeg: 2027-01-17 Töösuhte kestus: tähtajatu Tööaja lisainfo: Tööpäeva algus kell…",
+   "koht": "Viljandi",
+   "tasu": "1600 € kuus",
+   "kohe": false,
+   "pikk": false,
+   "mitu": 1,
+   "email": "",
+   "link": "https://www.cv.ee/et/vacancy/1695044",
+   "leitud": "2026-12-30T08:00:00+02:00"
+  },
+  {
    "id": "as:floreana",
    "teenus": "vedu",
    "tyyp": "asendus",
