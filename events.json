@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-29T02:01+02:00",
-  "count": 15,
+  "updated": "2026-12-30T13:28+02:00",
+  "count": 18,
   "events": [
     {
       "club": "Club Studio",
@@ -131,6 +131,38 @@
       "id": "3d8f9ab64230"
     },
     {
+      "club": "Club Studio",
+      "title": "NIGHTVISION",
+      "start": "2027-01-08T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/nightvision-at-studio-08-01/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "71fa2df5efe9"
+    },
+    {
       "club": "D3",
       "title": "PULSE",
       "start": "2027-01-08T23:00+02:00",
@@ -224,6 +256,38 @@
       "id": "c486e4fe95a1"
     },
     {
+      "club": "Club Studio",
+      "title": "LOCURA",
+      "start": "2027-01-23T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/locura-en-el-club-studio-23-01/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "6051dd06e1ff"
+    },
+    {
       "club": "Helitehas",
       "title": "The Rasmus",
       "start": "2027-01-28T19:00+02:00",
@@ -240,6 +304,38 @@
       "url": "https://www.facebook.com/events/3465968150219801",
       "source": "helitehas.ee",
       "id": "5621b928ec12"
+    },
+    {
+      "club": "Club Studio",
+      "title": "All In",
+      "start": "2027-02-26T23:00+02:00",
+      "location": "",
+      "url": "https://clubstudio.ee/event/all-in-at-studio-26-02/",
+      "source": "clubstudio.ee",
+      "price": 15,
+      "tiers": [
+        {
+          "l": "ISIC kaardiga kogu öö",
+          "p": 7,
+          "out": false
+        },
+        {
+          "l": "FB Going kuni 00.00",
+          "p": 9,
+          "out": false
+        },
+        {
+          "l": "Tavapilet",
+          "p": 15,
+          "out": false
+        },
+        {
+          "l": "Fasttrack",
+          "p": 20,
+          "out": false
+        }
+      ],
+      "id": "060860ea3aeb"
     },
     {
       "club": "Helitehas",
