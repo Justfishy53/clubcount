@@ -64,30 +64,6 @@
    "leitud": "2026-12-29T08:00:00+02:00"
   },
   {
-   "id": "hange:148314",
-   "teenus": "vedu",
-   "tyyp": "hange",
-   "allikas": "hange.ee",
-   "pealkiri": "Peetri → Pole teada",
-   "mida": "Ära tuleb viia kõik piltidel olevad esemed. Asjad asuvad 2. korruse terrassil. Alla saab need tuua kas maja seest (mõnes kohas on üsna kitsas, seega tuleb esemeid ettevaatlikult pöörata, et seinu mitte kahjustada) või terrassilt alla lastes. Viimasel juhul kui tuleb min. 2 inimest, siis üks annab asjad ülevalt alla ja teine võtab need all vastu.",
-   "koht": "",
-   "lopp": "31.12.2026",
-   "link": "https://www.hange.ee/148314/peetri-pole-teada/",
-   "leitud": "2026-12-28T11:56:19+00:00"
-  },
-  {
-   "id": "hange:148315",
-   "teenus": "vedu",
-   "tyyp": "hange",
-   "allikas": "hange.ee",
-   "pealkiri": "Jüri → Jüri",
-   "mida": "Soovin pakkumist kolimisteenusele 30.12 al. 10:00. Kolimine toimub Jüri (Rae vald) sees ning asjad on vaja kolida 2-toalisest korterist aadressilt Mõisa 8 (I korrus ja elutoa terassilt saab kõik välja tõsta otse bussi - bussi saab parkida täpselt terassi ette) Võsa 15/3 aadressile (korter kolmekordse maja 3. korrusel, lifti pole). Lisaks tavapärastele riidekastidele, köögiasjade kastidele jms on vaja kolida ka üks 3-kohaline diivan, 4 kappi ja mõned riiulid. Sularahas maksmine pole võimalik - soovin arvet ettevõttele.",
-   "koht": "",
-   "lopp": "31.12.2026",
-   "link": "https://www.hange.ee/148315/juri-juri/",
-   "leitud": "2026-12-28T11:56:19+00:00"
-  },
-  {
    "id": "as:eesti-post-omniva",
    "teenus": "vedu",
    "tyyp": "asendus",
