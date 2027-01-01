@@ -1,76 +1,7 @@
 {
-  "updated": "2026-12-31T13:47+02:00",
-  "count": 19,
+  "updated": "2027-01-01T14:00+02:00",
+  "count": 17,
   "events": [
-    {
-      "club": "Club Studio",
-      "title": "anna uut",
-      "start": "2026-12-31T23:00+02:00",
-      "location": "",
-      "url": "https://clubstudio.ee/event/anna-uut-at-studio-31-12/",
-      "source": "clubstudio.ee",
-      "price": 15,
-      "tiers": [
-        {
-          "l": "Eelmüük (limiteeritud koguses)",
-          "p": 15,
-          "out": false
-        },
-        {
-          "l": "FB Going kuni 00.00",
-          "p": 17,
-          "out": false
-        },
-        {
-          "l": "Tavapilet",
-          "p": 22,
-          "out": false
-        },
-        {
-          "l": "#Fasttrack",
-          "p": 35,
-          "out": false
-        }
-      ],
-      "id": "ebb67f9c32e9"
-    },
-    {
-      "club": "D3",
-      "title": "FRAT NYE",
-      "start": "2026-12-31T23:00+02:00",
-      "location": "",
-      "url": "https://www.d-3.ee/events/frat-nye-2/",
-      "source": "d-3.ee",
-      "price": 25,
-      "tiers": [
-        {
-          "l": "Super Early Bird",
-          "p": 12,
-          "out": true
-        },
-        {
-          "l": "Early Bird",
-          "p": 15,
-          "out": true
-        },
-        {
-          "l": "Regular Bird",
-          "p": 20,
-          "out": true
-        },
-        {
-          "l": "Late Bird",
-          "p": 25,
-          "out": false
-        },
-        {
-          "l": "Priority",
-          "p": 35,
-          "out": false
-        }
-      ],
-      "id": "7f3790e82877"
-    },
     {
       "club": "Club Studio",
       "title": "All In",
